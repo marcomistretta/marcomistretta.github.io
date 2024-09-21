@@ -22,21 +22,47 @@ h1 {
 }
 
 .social-icons img {
-    width: 30px;  /* Adjust the size of the icons */
-    height: 30px;  /* Maintain aspect ratio */
-    margin: 0 10px;  /* Space between icons */
+    width: 30px;
+    height: 30px;
+    margin: 0 10px;
 }
 
-#about, #work {
+.section-title {
+    font-size: 1.8em;
+    margin: 40px 0 20px;
+    border-bottom: 1px solid white;
+    display: inline-block;
+    padding-bottom: 5px;
+}
+
+#education, #publications {
     margin: 40px 20px;
 }
 
-#work .work-entry {
+.entry-card {
+    background-color: #34495e;
+    padding: 20px;
+    border-radius: 8px;
     margin: 20px 0;
     text-align: left;
-    display: inline-block;
-    width: 80%;
-    max-width: 600px;
+}
+
+.entry-card h3 {
+    font-size: 1.5em;
+    margin-bottom: 10px;
+}
+
+.entry-card p {
+    margin: 5px 0;
+}
+
+a {
+    color: #f39c12;
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
 }
 
 footer {
@@ -44,15 +70,4 @@ footer {
     background-color: #34495e;
     color: white;
     margin-top: 40px;
-}
-
-.education-entry, .publication-entry {
-    margin: 20px 0;
-    padding: 10px;
-    border-bottom: 1px solid #ddd;
-}
-
-h3 {
-    font-size: 1.5em;
-    margin-bottom: 10px;
 }
