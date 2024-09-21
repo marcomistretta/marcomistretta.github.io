@@ -5,17 +5,54 @@ weight: 4
 permalink: /cv/
 ---
 
-Here you can find my academic CV. Just click on the button below to download it.
+<section class="cv-section" style="padding: 50px 0; text-align: center;">
+  <div class="container">
+    <h1 class="display-4">Curriculum Vitae</h1>
+    <p class="lead">Download my full academic CV by clicking the button below.</p>
+    
+    <div class="cv-buttons" style="margin-top: 30px;">
+      <a href="../media/Marco_Mistretta_Academic_CV.pdf" 
+         class="btn btn-primary btn-lg active" 
+         role="button" 
+         aria-pressed="true" 
+         style="padding: 10px 20px; font-size: 18px; margin: 10px;">
+         Academic CV
+      </a>
+      <!-- Uncomment the following lines to enable short and long CV download buttons -->
+      <!--
+      <a href="../media/CV_Marco_Mistretta_1col_1pag.pdf" 
+         class="btn btn-outline-primary btn-lg active" 
+         role="button" 
+         aria-pressed="true" 
+         style="padding: 10px 20px; font-size: 18px; margin: 10px;">
+         CV Short
+      </a>
+      
+      <a href="../media/CV_Marco_Mistretta_1col.pdf" 
+         class="btn btn-outline-primary btn-lg active" 
+         role="button" 
+         aria-pressed="true" 
+         style="padding: 10px 20px; font-size: 18px; margin: 10px;">
+         CV Long
+      </a>
+      -->
+    </div>
+  </div>
+</section>
 
-<br>
-<br>
-<br>
+<style>
+.cv-section {
+  background-color: #f8f9fa; /* Light grey background */
+}
 
-<!-- add two bottoms to download the CV in pdf format -->
-<!-- center the buttons vertically and horizontally -->
-<div class="text-center">
-    <a href="../media/Marco_Mistretta_Academic_CV.pdf" class="btn btn-primary btn-lg active" role="button" aria-pressed="true">Academic CV</a>
-    <!-- <a href="../media/CV_Marco_Mistretta_1col_1pag.pdf" class="btn btn-primary btn-lg active" role="button" aria-pressed="true">CV short</a> -->
-    <!-- <a href="../media/CV_Marco_Mistretta_1col.pdf" class="btn btn-primary btn-lg active" role="button" aria-pressed="true">CV long</a> -->
-</div>
+.cv-buttons a {
+  text-transform: uppercase;
+  font-weight: bold;
+}
 
+.cv-buttons a:hover {
+  background-color: #0056b3;
+  color: #fff;
+  border-color: #0056b3;
+}
+</style>
