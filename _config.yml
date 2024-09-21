@@ -1,26 +1,23 @@
 ### Site Settings ###
-title               : Emanuele Vivoli
+title               : Marco Mistretta
 description         : >
                       PhD student @ MICC (UniFI) on Multimodal Learning.
-                      Passionated about ⚡ Deep learning 💻 doing stuff and 🌱 Nature
+                      Passionated about ⚡ Deep learning 💻 doing stuff and 🎵 Music
                       :telescope: looking for Ideas!
                       :books: Learning something new every day !
-# baseurl             : "/emanuelevivoli.github.io"                 # Change to empty quotes if you are hosting your site at <your-username>.github.io directly
-# repository          : emanuelevivoli/emanuelevivoli.github.io     # Change to <your-username>/<your-username>.github.io (or remove it if you don't need remote projects)
-# remote_theme        : emanuelevivoli/emanuelevivoli.github.io
-baseurl             : "/"                     # Change to empty quotes if you are hosting your site at <your-username>.github.io directly
-repository          : emanuelevivoli/portfolYOU     # Change to <your-username>/<your-username>.github.io (or remove it if you don't need remote projects)
-remote_theme        : emanuelevivoli/portfolYOU
-open_new_tab        : false                             # Opens external URLs in new tab (works for posts, projects and navbar only)
+baseurl             : "/"                           # Change to empty quotes if you are hosting your site at <your-username>.github.io directly
+repository          : marcomistretta/portfolYOU     # Change to <your-username>/<your-username>.github.io (or remove it if you don't need remote projects)
+remote_theme        : marcomistretta/portfolYOU
+open_new_tab        : false                         # Opens external URLs in new tab (works for posts, projects and navbar only)
 
 
 ### Plugins ###
 plugins:
   - jemoji
 
-
 ### Navbar Settings ###
-nav_exclude:                                            # The following paths are excluded from navbar
+# The following paths are excluded from navbar
+nav_exclude:
   - pages/tags.html
   - pages/404.html
   - pages/index.md
@@ -28,32 +25,28 @@ nav_exclude:                                            # The following paths ar
 
 ### Author Info ###
 author:
-  name              : Emanuele Vivoli
-  image             : media/profilo.png
-# behance           : your_username
+  name              : Marco Mistretta
+  image             : media/profile.jpg
 # dribbble          : your_username
-  email             : vivoli.emanuele@gmail.com
-# facebook          : vivoliemanuele
-  github            : emanuelevivoli
+  email             : marco.mistretta@unifi.it
+# facebook          : your_username
+  github            : marcomistretta
 # gitlab            : your_username
-# instagram         : your_username
-  kaggle            : emanuelevivoli
-  linkedin          : emanuelevivoli
-  medium            : emanuelevivoli
+  instagram         : marcomistre99
+#  kaggle           : your_username
+  linkedin          : marco-mistretta-0b02a021a
+#  medium           : your_username
 # soundcloud        : your_username
 # spotify           : your_username
-  stackoverflow     : 10198782
-# tumblr            : your_username.tumblr.com
+#  stackoverflow     : 10198782
+# tumblr            : your_username
 # twitch            : your_username
-  twitter           : emanuelevivoli
+  twitter           : mistretta_marco
 # vimeo             : your_username
-  youtube           : channel/UC0RQUY3Y-xHkd-3nKsthKaw
-# keybase           : your_username
-
+  youtube           : @mistrettamarco
 
 ### Posts ###
 permalink: /blog/:title
-
 
 ### Collections ###
 collections:
@@ -64,10 +57,9 @@ collections:
     output: true
     permalink: /pubblications/:name
 
-
 ### Disqus ###
 disqus:
-  shortname: emanuelevivoli                     # Your website Shortname on disqus
+  shortname: marcomistretta                     # Your website Shortname on disqus
 
 
 ### Analytics ###
