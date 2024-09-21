@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Marco Mistretta</title>
+    <title>Marco Mistretta - Research Portfolio</title>
 
     <!-- Favicon Links -->
     <link rel="apple-touch-icon" sizes="180x180" href="imgs/favicon/apple-touch-icon.png">
@@ -16,23 +16,31 @@
     <meta name="msapplication-config" content="imgs/favicon/browserconfig.xml">
     <meta name="theme-color" content="#ffffff">
 
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;700&display=swap" rel="stylesheet">
+
+    <!-- Material Icons -->
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+
     <!-- Stylesheet -->
     <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-    <header>
-        <img src="imgs/profile.jpg" alt="Profile Picture" class="profile-pic">
-        <h1>Marco Mistretta</h1>
-        <p>PhD in Artificial Intelligence | Master's in Artificial Intelligence | Bachelor's in Computer Engineering</p>
-        <div class="social-icons">
-            <a href="mailto:marcomistretta@unifi.it"><img src="imgs/icons/email.svg" alt="Email Icon"></a>
-            <a href="https://github.com/marcomistretta"><img src="imgs/icons/github.svg" alt="GitHub Icon"></a>
-            <a href="https://www.linkedin.com/in/marco-mistretta-0b02a021a/"><img src="imgs/icons/linkedin.svg" alt="LinkedIn Icon"></a>
+    <header class="header">
+        <div class="container">
+            <img src="imgs/profile.jpg" alt="Profile Picture" class="profile-pic">
+            <h1>Marco Mistretta</h1>
+            <p class="subtitle">PhD in Artificial Intelligence | Media Integration and Communication Center (MICC)</p>
+            <div class="social-icons">
+                <a href="mailto:marcomistretta@unifi.it" class="social-link"><i class="material-icons">email</i></a>
+                <a href="https://github.com/marcomistretta" class="social-link"><i class="material-icons">code</i></a>
+                <a href="https://www.linkedin.com/in/marco-mistretta-0b02a021a/" class="social-link"><i class="material-icons">linkedin</i></a>
+            </div>
         </div>
     </header>
 
     <!-- EDUCATION SECTION -->
-    <section id="education">
+    <section id="education" class="section">
         <h2 class="section-title">Education</h2>
         <div class="entry-card">
             <h3>Università degli Studi di Firenze</h3>
@@ -55,15 +63,14 @@
         </div>
     </section>
 
-
     <!-- PUBLICATIONS SECTION -->
-    <section id="publications">
+    <section id="publications" class="section">
         <h2 class="section-title">Publications</h2>
         <div class="entry-card">
             <h3>Improving Zero-shot Generalization of Learned Prompts via Unsupervised Knowledge Distillation</h3>
             <p>Marco Mistretta, Alberto Baldrati, Marco Bertini, Andrew D. Bagdanov</p>
             <p>Accepted at ECCV 2024, Milan</p>
-            <a href="https://arxiv.org/abs/2407.03056" target="_blank">arXiv Link</a>
+            <a href="https://arxiv.org/abs/2407.03056" target="_blank" class="button">arXiv Link</a>
         </div>
     </section>
 
