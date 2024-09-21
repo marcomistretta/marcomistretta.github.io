@@ -1,5 +1,5 @@
 {
-  "name": "marcomistretta.github.io",
+  "name": "lucaangioloni.github.io",
   "version": "2.0.0",
   "description": "My personal website",
   "scripts": {
@@ -9,14 +9,14 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/marcomistretta/marcomistretta.github.io.git"
+    "url": "git+https://github.com/LucaAngioloni/lucaangioloni.github.io.git"
   },
-  "author": "Marco Mistretta",
+  "author": "Luca Angioloni",
   "license": "MIT",
   "bugs": {
-    "url": "https://github.com/marcomistretta/marcomistretta.github.io/issues"
+    "url": "https://github.com/LucaAngioloni/lucaangioloni.github.io/issues"
   },
-  "homepage": "https://github.com/marcomistretta/marcomistretta.github.io#readme",
+  "homepage": "https://github.com/LucaAngioloni/lucaangioloni.github.io#readme",
   "devDependencies": {
     "autoprefixer": "^10.4.13",
     "cssnano": "^5.1.14",

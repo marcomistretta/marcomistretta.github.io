@@ -7,13 +7,13 @@ HTMLElement.prototype.textNodes = function () {
 
 const emails = [
   {
-    id: "mail_unifi",
-    name: "marco.mistretta",
-    domain: "unifi.it",
+    id: "mail_aidia",
+    name: "luca.angioloni",
+    domain: "aidia.it",
   },
   {
     id: "mail_gmail",
-    name: "marcomistretta99",
+    name: "lucaangioloni",
     domain: "gmail.com",
     main: true,
   },
