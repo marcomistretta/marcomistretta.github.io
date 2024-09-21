@@ -36,7 +36,7 @@ weight: 3
       
       <div class="col-md-6">
         <h2>Experience</h2>
-        {% for exp in site.data.experience %}
+        {% for exp in site.data.experiences %}
           <div class="experience-item" style="margin-bottom: 20px;">
             <h3>{{ exp.title }} - {{ exp.location }}</h3>
             <p><strong>{{ exp.from }} - {{ exp.to }}</strong></p>
@@ -49,12 +49,36 @@ weight: 3
         {% endfor %}
       </div>
     </div>
+
+    <div class="row">
+        {% include about/skills.html title="Programming Skills" source=site.data.programming-skills %}
+        {% include about/skills.html title="Technologies" source=site.data.technologies %}
+    </div>
   </div>
 </section>
 
 <style>
+:root {
+  --text-color-light: #212529; /* Text color in light theme */
+  --text-color-dark: #f8f9fa;  /* Text color in dark theme */
+  --bg-color-light: #f8f9fa;   /* Background color in light theme */
+  --bg-color-dark: #212529;    /* Background color in dark theme */
+  --accent-color: #007bff;     /* Accent color */
+}
+
+html[data-theme='light'] {
+  --text-color: var(--text-color-light);
+  --bg-color: var(--bg-color-light);
+}
+
+html[data-theme='dark'] {
+  --text-color: var(--text-color-dark);
+  --bg-color: var(--bg-color-dark);
+}
+
 .about-section {
-  background-color: #f8f9fa; /* Light background for contrast */
+  background-color: var(--bg-color); /* Adaptive background color */
+  color: var(--text-color);          /* Adaptive text color */
 }
 
 .about-section h1 {
@@ -68,7 +92,7 @@ weight: 3
 }
 
 .education-item, .experience-item {
-  border-left: 4px solid #007bff;
+  border-left: 4px solid var(--accent-color);
   padding-left: 15px;
 }
 
@@ -85,3 +109,4 @@ weight: 3
   margin-bottom: 30px;
 }
 </style>
+``
