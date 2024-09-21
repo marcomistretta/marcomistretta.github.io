@@ -41,15 +41,15 @@ h1 {
 }
 
 .social-icons {
-    margin-top: 15px;
+    display: flex;
+    justify-content: center; /* Center the icons horizontally */
+    gap: 10px; /* Optional: Adjust the spacing between icons */
+    margin-top: 10px; /* Optional: Adjust top margin */
 }
 
-.social-link {
-    margin: 0 15px;
-    color: white;
-    font-size: 1.8em;
-    text-decoration: none;
-    transition: transform 0.2s;
+.social-link img {
+    width: 24px; /* Adjust size of the icons */
+    height: 24px;
 }
 
 .social-link:hover {
