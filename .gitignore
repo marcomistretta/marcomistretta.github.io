@@ -1,0 +1,17 @@
+# Local Site Directories
+_site/
+.sass-cache/
+.jekyll-cache/
+.jekyll-metadata
+
+# Ruby Gems
+.bundle
+Gemfile.lock
+
+# Log Files
+*.log
+
+# Extra folder
+_bin
+
+2022-03-17-first-youtube-video
