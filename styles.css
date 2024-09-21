@@ -22,8 +22,9 @@ h1 {
 }
 
 .social-icons img {
-    width: 30px;
-    margin: 0 10px;
+    width: 30px;  /* Adjust the size of the icons */
+    height: 30px;  /* Maintain aspect ratio */
+    margin: 0 10px;  /* Space between icons */
 }
 
 #about, #work {
