@@ -26,6 +26,6 @@
   percentage: 70
   color: success
 
-- name: Angular
-  percentage: 85
-  color: success
+#- name: Angular
+#  percentage: 85
+#  color: success

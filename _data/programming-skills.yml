@@ -2,10 +2,6 @@
   percentage: 90
   color: danger
 
-- name: Typescriopt
-  percentage: 80
-  color:
-
 - name: Java
   percentage: 70
   color: secondary
