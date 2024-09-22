@@ -1,9 +1,9 @@
 ---
-title: KDPL [ECCV24]
+title: Learn React.js in 5 minutes
 tags: [React, JavaScript, Web Development]
 style: border
 color: primary
-description: KDPL bla bla bla.
+description: A quick introduction to the popular JavaScript library.
 ---
 
 Source: [freecodecamp](https://medium.freecodecamp.org/learn-react-js-in-5-minutes-526472d292f4)
