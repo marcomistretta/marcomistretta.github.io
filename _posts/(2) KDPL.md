@@ -1,6 +1,6 @@
 ---
-title: Clean Coding
-tags: [Software Development, Clean Code]
+title: KDPL
+tags: [ECCV, 2024, main]
 style: fill
 color: info
 description: These four “clean code” tips will dramatically improve your engineering team’s productivity
