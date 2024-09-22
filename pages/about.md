@@ -12,20 +12,20 @@ I am an AI enthusiast with a solid background in Computer Engineering and Artifi
 I am currently a PhD student at MICC, University of Florence, Italy, under the supervision of Prof. Andrew D. Bagdanov.<br>
 I have a strong interest in Multimodal Learning, Natural Language Processing, Contrastive Self-Supervised Learning, and Incremental Learning.
 
+# **Education**
+
 <div class="row">
 {% include about/timeline.html %}
 </div>
-
 
 <div class="row">
 {% include about/skills.html title="Programming Skills" source=site.data.programming-skills %}
 {% include about/skills.html title="Technologies" source=site.data.technologies %}
 </div>
 
-<!-- Experience Section -->
+# **Experience**
 <div class="row">
   <div class="col-md-12">
-    <h2>Experience</h2>
     {% for exp in site.data.experiences %}
       <div class="experience-item" style="margin-bottom: 20px;">
         <h3>{{ exp.title }} - {{ exp.location }}</h3>
