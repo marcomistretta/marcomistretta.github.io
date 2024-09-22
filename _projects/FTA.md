@@ -1,7 +1,7 @@
 ---
 name: FTA
-tools: [java, C++]
+tools: [java, C++, fault-trees, reliability-engineering, stochastic-processes]
 image: ../media/projects/FTA.png
-description: This is a small sample book to give you a feel of What chatGPT is able to do. ChatGPT was able to structure it and generate it.
-external_url: http://www.emanuelevivoli.me/AI4newbies/intro.html
+description: A comprehensive tool for modeling and analyzing Stochastic Markovian Fault Trees (SMFTs), with capabilities for manual and random tree generation, confidence interval calculation, and ergodicity assessment.
+external_url: https://github.com/marcomistretta/FTA
 ---

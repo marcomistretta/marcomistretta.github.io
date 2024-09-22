@@ -1,7 +1,7 @@
 ---
 name: Quantum-DQN
-tools: [python, torch]
+tools: [python, torch, qiskit, gym, RL, quantum-computing, DRL]
 image: ../media/projects/Quantum-DQN.png
-description: This is a small sample book to give you a feel of What chatGPT is able to do. ChatGPT was able to structure it and generate it.
-external_url: http://www.emanuelevivoli.me/AI4newbies/intro.html
+description: This repository implements a novel approach to the Cart Pole problem by integrating quantum computing principles into the Deep Q Network. Enhance exploration and policy learning for efficient balancing. Dive in and explore the intersection of quantum computing and deep reinforcement learning.
+external_url: https://github.com/marcomistretta/Quantum-DQN
 ---

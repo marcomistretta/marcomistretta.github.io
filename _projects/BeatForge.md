@@ -1,7 +1,7 @@
 ---
 name: BeatForge
-tools: [C++, C, QT]
+tools: [C++, C, QT, Drum-Machine, Audio-Processing, Drum-Samples]
 image: ../media/projects/BeatForge.png
-description: This is a small sample book to give you a feel of What chatGPT is able to do. ChatGPT was able to structure it and generate it.
-external_url: http://www.emanuelevivoli.me/AI4newbies/intro.html
+description: BeatForge is a versatile and user-friendly Drum Machine built with Qt and Clion. Easily create and sequence over 30 drum samples to craft custom rhythms. Ideal for musicians and producers looking for a flexible percussion tool.
+external_url: https://github.com/marcomistretta/BeatForge
 ---
