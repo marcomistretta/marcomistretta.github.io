@@ -18,8 +18,9 @@ weight: 3
       </div>
     </div>
 
+    <!-- Education Section -->
     <div class="row" style="margin-top: 50px;">
-      <div class="col-md-6">
+      <div class="col-md-12">
         <h2>Education</h2>
         {% for edu in site.data.education %}
           <div class="education-item" style="margin-bottom: 20px;">
@@ -33,8 +34,11 @@ weight: 3
           </div>
         {% endfor %}
       </div>
-      
-      <div class="col-md-6">
+    </div>
+
+    <!-- Experience Section -->
+    <div class="row" style="margin-top: 50px;">
+      <div class="col-md-12">
         <h2>Experience</h2>
         {% for exp in site.data.experiences %}
           <div class="experience-item" style="margin-bottom: 20px;">
@@ -50,6 +54,7 @@ weight: 3
       </div>
     </div>
 
+    <!-- Skills Section -->
     <div class="row">
         {% include about/skills.html title="Programming Skills" source=site.data.programming-skills %}
         {% include about/skills.html title="Technologies" source=site.data.technologies %}
@@ -61,24 +66,21 @@ weight: 3
 :root {
   --text-color-light: #212529; /* Text color in light theme */
   --text-color-dark: #f8f9fa;  /* Text color in dark theme */
-  --bg-color-light: #f8f9fa;   /* Background color in light theme */
-  --bg-color-dark: #212529;    /* Background color in dark theme */
   --accent-color: #007bff;     /* Accent color */
 }
 
 html[data-theme='light'] {
   --text-color: var(--text-color-light);
-  --bg-color: var(--bg-color-light);
 }
 
 html[data-theme='dark'] {
   --text-color: var(--text-color-dark);
-  --bg-color: var(--bg-color-dark);
 }
 
 .about-section {
-  background-color: var(--bg-color); /* Adaptive background color */
-  color: var(--text-color);          /* Adaptive text color */
+  background-color: transparent; /* Set the background to transparent */
+  color: var(--text-color);      /* Adaptive text color */
+  padding: 50px 0;
 }
 
 .about-section h1 {
@@ -109,4 +111,3 @@ html[data-theme='dark'] {
   margin-bottom: 30px;
 }
 </style>
-``
