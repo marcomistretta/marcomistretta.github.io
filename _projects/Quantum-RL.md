@@ -1,5 +1,5 @@
 ---
-name: Qunatum-RL
+name: Qunatum-DRL
 tools: [python, torch]
 image: ../media/KDPL.png
 description: This is a small sample book to give you a feel of What chatGPT is able to do. ChatGPT was able to structure it and generate it.
