@@ -1,8 +1,9 @@
+# todo not used anymore
+
 - title: Master in Artificial Intelligence, UniFi
   from: 2021
   to: 2023
   description: 
-#    - GPA 29.375/30 todo
     - Final grade 110/110 cum laude
     - Thesis on “RE-Tune - Incremental Fine-Tuning of Biomedical Vsion-Language Models”
 
@@ -10,6 +11,5 @@
   from: 2018
   to: 2021
   description: 
-#    - GPA 28.407/30 todo
     - Final grade 105/110
     - Thesis on “Reconstructing Scarlatti - AI-Driven Sonata Composition Using Weighted Graphs and CNNs”
