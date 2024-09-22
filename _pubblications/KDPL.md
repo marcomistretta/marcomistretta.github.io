@@ -1,10 +1,10 @@
 ---
 name: Improving Zero-shot Generalization of Learned Prompts via Unsupervised Knowledge Distillation
-tools: [CLIP, knowledge-distillation, few-shot-learning, prompt-learning, vision-language-model, parameter-efficient-fine-tuning]
+tools: [CLIP, knowledge-distillation, few-shot-learning, prompt-learning, vision-language-model, parameter-efficient]
 src:  media/KDPL.png
 #description: The main contribution of this work is to tackle the problem of table extraction, exploiting Graph Neural Networks. Node features are enriched with suitably designed representation embeddings. These representations help to better distinguish not only tables from the other parts of the paper, but also table cells from table headers. 
 description: Accepted at ECCV 2024 
-external_url: https://arxiv.org/abs/2407.03056
+external_url: https://github.com/miccunifi/KDPL
 ---
 
 # Improving Zero-shot Generalization of Learned Prompts via Unsupervised Knowledge Distillation
