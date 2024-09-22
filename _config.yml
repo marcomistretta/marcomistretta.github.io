@@ -6,7 +6,7 @@ description         : >-
                     playing Music 🎵 and 🎸 Guitar.
                     :telescope: looking for Ideas!
                     :books: learning something new every day !
-baseurl             : "/"            # Change to empty quotes if you are hosting your site at <your-username>.github.io directly
+baseurl             : ""            # Change to empty quotes if you are hosting your site at <your-username>.github.io directly
 repository          : marcomistretta.github.io       # Change to <your-username>/<your-username>.github.io (or remove it if you don't need remote projects)
 remote_theme        : marcomistretta.github.io
 open_new_tab        : false                    # Opens external URLs in new tab (works for posts, projects and navbar only)
