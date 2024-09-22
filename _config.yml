@@ -47,8 +47,9 @@ author:
 #  youtube          : todo mistrettamarco
 
 
-### Pubblications ###
-permalink: /pubblications/:title
+### Posts ###
+permalink: /blog/:title
+
 
 ### Collections ###
 collections:
