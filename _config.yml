@@ -93,11 +93,12 @@ defaults:
       type: "pubblications"
     values:
       layout: "page"
-  - scope:
-      path: ""
-      type: "posts"
-    values:
-      comments: false                                   # Set to true to enable disqus comments
+# todo ho mutato i posts, ma sono molto carini, magari potrei farne una mia selezione
+#  - scope:
+#      path: ""
+#      type: "posts"
+#    values:
+#      comments: false                                   # Set to true to enable disqus comments
 
 
 ### Exclude from processing ###
