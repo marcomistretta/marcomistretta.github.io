@@ -1,65 +1,28 @@
 @import "portfolYOU";
 
-/* Ensure the layout is responsive on mobile devices */
-body, html {
-    margin: 0;
-    padding: 0;
-    width: 100%;
-    height: 100%;
-    overflow-x: hidden;
-    font-size: 16px;  /* Base font size */
-}
-
-/* Override any potential container width limitations */
-.container {
-    width: 100%;
-    max-width: 100%;  /* Ensure full width */
-    padding: 0;       /* Remove padding if causing horizontal scroll */
-}
-
-/* Media query for small screens (mobile devices) */
+/* Adjust font size and interface for small screens */
 @media only screen and (max-width: 600px) {
-    body, html {
-        font-size: 18px;  /* Increase font size for mobile */
-    }
+  html {
+    font-size: 1.1em; /* Slightly increase the base font size */
+  }
 
-    .navbar {
-        display: block;
-        width: 100%;
-    }
+  body {
+    padding: 10px; /* Adjust padding for better spacing */
+  }
 
-    .content {
-        padding: 15px;  /* Add padding for better readability */
-        width: 100%;
-        font-size: 18px;  /* Larger text for content */
-    }
+  h1, h2, h3, h4, h5, h6 {
+    font-size: 1.1em; /* Slightly increase heading sizes */
+  }
 
-    .hero, .footer {
-        padding: 15px;  /* Adjust padding for smaller screens */
-        text-align: center;
-        font-size: 18px;  /* Larger text for hero and footer */
-    }
+  /* Adjust any specific elements that appear too small on mobile */
+  .container, .content, .sidebar, .footer {
+    padding: 10px;
+    margin: 10px;
+  }
 
-    h1, h2, h3 {
-        font-size: larger; /* Make headings more readable */
-    }
-
-    p {
-        line-height: 1.6; /* Add line height for better text readability */
-    }
-
-    .container {
-        padding: 15px; /* Add some padding around the container on mobile */
-    }
-
-    /* Adjust button sizes for better usability on touchscreens */
-    button {
-        font-size: 18px; 
-        padding: 12px 20px;
-    }
-
-    /* Adjust links */
-    a {
-        font-size: 18px;
-    }
+  /* You can also adjust button sizes or other specific components if needed */
+  button, input[type="submit"] {
+    padding: 0.8em 1.2em; /* Slightly increase button size */
+    font-size: 1.1em; /* Slightly increase button text size */
+  }
 }
