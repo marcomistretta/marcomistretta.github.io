@@ -1,28 +1,4 @@
+---
+---
 @import "portfolYOU";
 
-/* Adjust font size and interface for small screens */
-@media only screen and (max-width: 600px) {
-  html {
-    font-size: 1.1em; /* Slightly increase the base font size */
-  }
-
-  body {
-    padding: 10px; /* Adjust padding for better spacing */
-  }
-
-  h1, h2, h3, h4, h5, h6 {
-    font-size: 1.1em; /* Slightly increase heading sizes */
-  }
-
-  /* Adjust any specific elements that appear too small on mobile */
-  .container, .content, .sidebar, .footer {
-    padding: 10px;
-    margin: 10px;
-  }
-
-  /* You can also adjust button sizes or other specific components if needed */
-  button, input[type="submit"] {
-    padding: 0.8em 1.2em; /* Slightly increase button size */
-    font-size: 1.1em; /* Slightly increase button text size */
-  }
-}
