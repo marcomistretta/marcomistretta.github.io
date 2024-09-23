@@ -1,5 +1,3 @@
----
----
 @import "portfolYOU";
 
 /* Ensure the layout is responsive on mobile devices */
@@ -9,6 +7,7 @@ body, html {
     width: 100%;
     height: 100%;
     overflow-x: hidden;
+    font-size: 16px;  /* Base font size */
 }
 
 /* Override any potential container width limitations */
@@ -20,18 +19,47 @@ body, html {
 
 /* Media query for small screens (mobile devices) */
 @media only screen and (max-width: 600px) {
+    body, html {
+        font-size: 18px;  /* Increase font size for mobile */
+    }
+
     .navbar {
         display: block;
         width: 100%;
     }
 
     .content {
-        padding: 10px;  /* Add padding to ensure good readability */
+        padding: 15px;  /* Add padding for better readability */
         width: 100%;
+        font-size: 18px;  /* Larger text for content */
     }
 
     .hero, .footer {
-        padding: 10px;  /* Adjust padding for smaller screens */
+        padding: 15px;  /* Adjust padding for smaller screens */
         text-align: center;
+        font-size: 18px;  /* Larger text for hero and footer */
+    }
+
+    h1, h2, h3 {
+        font-size: larger; /* Make headings more readable */
+    }
+
+    p {
+        line-height: 1.6; /* Add line height for better text readability */
+    }
+
+    .container {
+        padding: 15px; /* Add some padding around the container on mobile */
+    }
+
+    /* Adjust button sizes for better usability on touchscreens */
+    button {
+        font-size: 18px; 
+        padding: 12px 20px;
+    }
+
+    /* Adjust links */
+    a {
+        font-size: 18px;
     }
 }
