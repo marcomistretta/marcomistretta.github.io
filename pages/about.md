@@ -12,7 +12,7 @@ I’m an AI enthusiast 🤖 with a strong background in **Computer Engineering**
 
 I’m passionate about understanding how machines perceive and interpret the world 🌍, especially through the lens of **Multimodal Learning** 📚. I’m constantly exploring new ways to push the boundaries in:
 
-- 🧠 **Natural Language Processing (NLP)**: Teaching machines to understand and generate human language 🗣️.
+- 🧠 **Natural Language Processing (NLP)**: Teaching machines to understand/generate human language 🗣️.
 - 🔍 **Contrastive Self-Supervised Learning**: Uncovering hidden insights from data without labels 🔑.
 - 🔄 **Incremental Learning**: Enabling models to learn continuously while retaining knowledge 🧑‍🎓.
 - 🎯 **Few-Shot Learning & Test-Time Adaptation**: Building systems that adapt with minimal data and optimize performance on the fly 🚀.
