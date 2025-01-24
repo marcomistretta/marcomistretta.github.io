@@ -1,0 +1,362 @@
+/*************************************
+  1. RESET & BASE
+*************************************/
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-family: "Poppins", sans-serif;
+  font-size: 16px;
+  scroll-behavior: smooth;
+}
+
+body {
+  color: #333;
+  background-color: #fff;
+  line-height: 1.6;
+}
+
+/*************************************
+  2. LAYOUT STRUCTURE
+*************************************/
+main.container {
+  display: flex;
+  min-height: 100vh;
+}
+
+/* SIDEBAR */
+.sidebar {
+  width: 280px;
+  min-width: 280px;
+  background-color: #fdfdfd;
+  padding: 2rem 1rem;
+  box-shadow: 0 0 10px rgba(0,0,0,0.05);
+
+  /* Removed "justify-content: space-between;" to avoid odd spacing issues on mobile */
+  display: flex;
+  flex-direction: column;
+  align-items: center; /* center the contents if you like */
+}
+
+/* MAIN CONTENT AREA */
+.main-content {
+  flex: 1;
+  padding: 2rem;
+  max-width: 100%;
+}
+
+/*************************************
+  3. SIDEBAR CONTENT
+*************************************/
+.avatar-box img {
+  width: 100px;
+  height: 100px;
+  object-fit: cover;
+  border-radius: 50%;
+  margin-bottom: 1rem;
+}
+
+.name {
+  font-size: 1.4rem;
+  font-weight: 600;
+  margin-bottom: 0.25rem;
+}
+
+.title {
+  font-weight: 300;
+  color: #777;
+  margin-bottom: 1rem;
+  font-size: 0.95rem;
+}
+
+/* Show Contacts Toggle */
+.info_more-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0.5rem auto;
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 0.9rem;
+  color: #555;
+  transition: color 0.2s;
+}
+
+.info_more-btn:hover {
+  color: #222;
+}
+
+.info_more-btn ion-icon {
+  /* If you want just the icon, remove margin-left if you don't need spacing */
+  font-size: 1.1rem;
+}
+
+/* Contacts are hidden by default (on mobile), revealed by .active in JS */
+.sidebar-info_more {
+  display: none;
+  margin-top: 1rem;
+}
+
+.sidebar-info_more.active {
+  display: block;
+}
+
+.separator {
+  width: 100%;
+  height: 1px;
+  background-color: #eee;
+  margin: 1rem 0;
+}
+
+/* Contacts list + social icons inside the hidden panel */
+.contacts-list,
+.social-list {
+  list-style: none;
+  margin-bottom: 1rem;
+  padding: 0;
+}
+
+.contact-item {
+  display: flex;
+  align-items: flex-start;
+  margin-bottom: 1rem;
+}
+
+.icon-box {
+  width: 24px;
+  height: 24px;
+  margin-right: 0.75rem;
+  color: #555;
+}
+
+.contact-info .contact-title {
+  font-weight: 500;
+  margin-bottom: 0.3rem;
+}
+
+.social-item {
+  margin-right: 1rem;
+}
+
+.social-link {
+  color: #333;
+  font-size: 1.2rem;
+  transition: color 0.2s;
+}
+
+.social-link:hover {
+  color: #007bff;
+}
+
+/* ---------------------------
+   DESKTOP vs MOBILE BEHAVIOR
+---------------------------- */
+
+/* On desktop (≥ 769px): Hide the toggle button, always show contacts */
+@media (min-width: 769px) {
+  .info_more-btn {
+    display: none !important; /* no toggle on PC */
+  }
+  .sidebar-info_more {
+    display: block !important; /* always visible on PC */
+  }
+}
+
+/* On mobile (≤ 768px): The default logic stands
+   (hidden by default, shown via .active) */
+@media (max-width: 768px) {
+  /* .info_more-btn is visible by default
+     (already set above), and .sidebar-info_more
+     is hidden by default unless .active. */
+}
+
+
+/*************************************
+  4. NAVBAR
+*************************************/
+.navbar {
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+.nav-link {
+  background: none;
+  border: none;
+  font: inherit;
+  cursor: pointer;
+  padding: 0.6rem 1rem;
+  border-radius: 20px;
+  transition: background 0.3s, color 0.3s;
+  font-size: 0.95rem;
+  color: #333;
+}
+
+.nav-link:hover {
+  background: #eee;
+}
+
+.nav-link.active {
+  background: #007bff;
+  color: #fff;
+}
+
+/*************************************
+  5. PAGE SECTIONS
+*************************************/
+.page {
+  display: none; /* all pages hidden by default */
+}
+
+.page.active {
+  display: block; /* show the current active page */
+}
+
+h2 {
+  font-size: 1.5rem;
+  margin-bottom: 1rem;
+  font-weight: 600;
+}
+
+h3 {
+  font-size: 1.2rem;
+  margin-top: 2rem;
+  margin-bottom: 1rem;
+}
+
+/*************************************
+  6. ABOUT SECTION
+*************************************/
+.about p {
+  margin-bottom: 1rem;
+  line-height: 1.7;
+}
+
+.publication {
+  margin-bottom: 1.5rem;
+}
+
+.publication h4 {
+  font-size: 1rem;
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+}
+
+/*************************************
+  7. CONTACT SECTION
+*************************************/
+.contact {
+  max-width: 800px;
+}
+
+.mapbox {
+  margin-bottom: 2rem;
+}
+
+.mapbox iframe {
+  width: 100%;
+  border: none;
+  border-radius: 4px;
+}
+
+/* Contact Form */
+.contact-form {
+  margin-bottom: 2rem;
+}
+
+.contact-form h3 {
+  font-size: 1.1rem;
+  margin-bottom: 1rem;
+}
+
+form.form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.form input[type="text"],
+.form input[type="email"],
+.form textarea {
+  width: 100%;
+  padding: 0.5rem;
+  border-radius: 4px;
+  border: 1px solid #ccc;
+  font-family: inherit;
+}
+
+.form textarea {
+  min-height: 100px;
+}
+
+.form-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background-color: #007bff;
+  color: #fff;
+  border: none;
+  border-radius: 20px;
+  padding: 0.6rem 1rem;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+.form-btn:hover {
+  background-color: #005fdb;
+}
+
+/*************************************
+  8. RESPONSIVE MEDIA QUERIES
+*************************************/
+@media (max-width: 768px) {
+  /* 1) Column layout instead of side-by-side */
+  main.container {
+    flex-direction: column;
+  }
+
+  /* 2) Make sidebar narrower and remove big shadow, if you like */
+  .sidebar {
+    width: 100%;
+    min-width: auto;
+    box-shadow: none;
+    border-right: none;
+    border-bottom: 1px solid #eee;
+    padding: 1rem;
+    margin-bottom: 0;
+    align-items: flex-start; /* so content doesn't stay centered on mobile */
+  }
+
+  /* 3) Fix the navbar at the bottom on mobile */
+  .navbar {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    background-color: #fff;
+    z-index: 999;
+    box-shadow: 0 -2px 6px rgba(0, 0, 0, 0.05);
+    display: flex;
+    justify-content: space-around;
+    padding: 0.5rem;
+    margin-bottom: 0; /* remove default margin */
+  }
+
+  /* 4) Ensure main content doesn't get hidden behind the fixed navbar */
+  .main-content {
+    margin-bottom: 70px; /* enough space for the fixed nav */
+    padding-bottom: 1rem;
+  }
+
+  /* Adjust the avatar size on mobile if desired */
+  .avatar-box img {
+    width: 80px;
+    height: 80px;
+  }
+}

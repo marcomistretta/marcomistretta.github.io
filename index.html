@@ -2,40 +2,197 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="description" content="Page Under Maintenance" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Under Maintenance</title>
-  <style>
-    /* Basic CSS to center text and provide simple styling */
-    body {
-      background-color: #fafafa;
-      color: #333;
-      font-family: Arial, sans-serif;
-      margin: 0;
-      padding: 0;
-      display: flex;              /* Using Flexbox for centering */
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      height: 100vh;
-      text-align: center;
-    }
-    h1 {
-      font-size: 3rem;
-      margin-bottom: 1rem;
-    }
-    p {
-      font-size: 1.2rem;
-      max-width: 600px;
-      margin: 0 auto;
-      line-height: 1.4;
-    }
-  </style>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Marco Mistretta</title>
+
+  <!-- Favicon (optional) -->
+  <link rel="shortcut icon" href="./assets/images/profile.png" type="image/x-icon" />
+
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="./assets/css/style.css" />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap"
+        rel="stylesheet">
+
+  <!-- Ionicons (if you want the icons) -->
+  <script type="module" src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.esm.js"></script>
+  <script nomodule src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.js"></script>
 </head>
 <body>
-  <h1>We&rsquo;ll be back soon!</h1>
-  <p>
-    Hi, I am Marco Mistretta. Sorry but my GitHub.io page is currently under maintenance. Thank you for your patience; I will have everything up and running again as quickly as possible.
-  </p>
+
+  <main class="container">
+
+    <!-- Sidebar / Profile Card -->
+    <aside class="sidebar" data-sidebar>
+      <div class="sidebar-info">
+        <figure class="avatar-box">
+          <img src="./assets/images/profile.png" alt="Profile" />
+        </figure>
+        <div class="info-content">
+          <h1 class="name">Marco Mistretta</h1>
+          <p class="title">Ph.D student in AI, MICC</p>
+        </div>
+
+        <!-- This is your toggle button -->
+        <button class="info_more-btn" data-sidebar-btn>
+          <ion-icon name="chevron-down"></ion-icon>
+        </button>
+      </div>
+
+      <!-- This is the hidden part, revealed when user clicks "Show Contacts" -->
+      <div class="sidebar-info_more">
+        <div class="separator"></div>
+
+        <ul class="contacts-list">
+          <li class="contact-item">
+            <div class="icon-box">
+              <ion-icon name="mail-outline"></ion-icon>
+            </div>
+            <div class="contact-info">
+              <p class="contact-title">Email</p>
+              <a href="mailto:marco.mistretta@unifi.it">marco.mistretta@unifi.it</a>
+            </div>
+          </li>
+          <li class="contact-item">
+            <div class="icon-box">
+              <ion-icon name="location-outline"></ion-icon>
+            </div>
+            <div class="contact-info">
+              <p class="contact-title">Location</p>
+              <address>Florence, Italy</address>
+            </div>
+          </li>
+          <li class="contact-item">
+            <div class="icon-box">
+              <ion-icon name="call-outline"></ion-icon>
+            </div>
+            <div class="contact-info">
+              <p class="contact-title">Phone</p>
+              <p>+39 327 4716224</p>
+            </div>
+          </li>
+        </ul>
+
+        <div class="separator"></div>
+
+        <ul class="social-list">
+          <li class="social-item">
+            <a href="https://github.com/marcomistretta" class="social-link">
+              <ion-icon name="logo-github"></ion-icon>
+            </a>
+          </li>
+          <li class="social-item">
+            <a href="https://www.linkedin.com/in/marco-mistretta-0b02a021a" class="social-link">
+              <ion-icon name="logo-linkedin"></ion-icon>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <section class="main-content">
+
+      <!-- Navigation Tabs -->
+      <nav class="navbar">
+        <button class="nav-link active" data-page-btn="about">About</button>
+        <button class="nav-link" data-page-btn="cv">CV</button>
+        <button class="nav-link" data-page-btn="contact">Contact</button>
+      </nav>
+
+      <!-- About Section -->
+      <article class="page active" data-page="about">
+        <h2>About</h2>
+        <p>
+          I am a PhD researcher in Artificial Intelligence at MICC, University of Florence,
+          under the supervision of Prof. Andrew D. Bagdanov and Prof. Marco Bertini.
+          Published as first author in top-tier conferences such as ECCV 2024 and NeurIPS 2023 (workshop).
+          My research focuses on Computer Vision, Multimodal Vision-Language Models, and Incremental Learning.
+          Seeking a 2025 internship to contribute to innovative teams and apply expertise to real-world challenges.
+        </p>
+
+        <h3>News</h3>
+        <ul>
+          <li>Nov 2023: Began PhD in Artificial Intelligence at University of Florence</li>
+          <li>Sep 2021 – Jul 2023: Completed Master's in AI, final grade: 110/110L</li>
+        </ul>
+
+        <h3>Publications</h3>
+        <div class="publication">
+          <h4>ECCV 2024 &bull; main conference</h4>
+          <p>
+            <strong>KDPL: Improving Zero-shot Generalization of Learned Prompts
+            via Unsupervised Knowledge Distillation</strong><br>
+            Mistretta M.*, Baldrati A.*, Bertini M., Bagdanov A. D. (2024)
+          </p>
+          <p>
+            Proposed KDPL ... <br>
+            <a href="https://github.com/miccunifi/KDPL" target="_blank">Code</a> |
+            <a href="https://arxiv.org/abs/2407.03056" target="_blank">Paper</a>
+          </p>
+        </div>
+
+        <div class="publication">
+          <h4>NeurIPS 2023 &bull; workshop</h4>
+          <p>
+            <strong>RE-tune: Incremental Fine Tuning of Biomedical Vision-Language Models ...</strong><br>
+            Mistretta M., Bagdanov A. D. (2023)
+          </p>
+          <p>
+            Introduced RE-tune ... <br>
+            <a href="https://neurips.cc/virtual/2023/82487" target="_blank">Website</a> |
+            <a href="https://arxiv.org/abs/2410.17827" target="_blank">Paper</a>
+          </p>
+        </div>
+      </article>
+
+      <!-- CV Section -->
+      <article class="page" data-page="cv">
+        <h2>CV</h2>
+        <!-- Link to your PDF in assets. Opens in a new tab, often full-screen on desktop. -->
+        <p>
+          <a href="./assets/cv_marco.pdf" target="_blank">View / Download CV (PDF)</a>
+        </p>
+      </article>
+
+      <!-- Contact Section -->
+      <article class="page contact" data-page="contact">
+        <h2>Contact</h2>
+
+        <section class="mapbox">
+          <iframe
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2879.586633445597!2d11.241967076669336!3d43.80218984278102!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x132a568690a6fcbd%3A0x160c07d67f93cb50!2sViale%20Giovanni%20Battista%20Morgagni%2C%2065%2C%2050134%20Firenze%20FI!5e0!3m2!1sit!2sit!4v1737730503952!5m2!1sit!2sit"
+            width="600"
+            height="450"
+            style="border:0;"
+            allowfullscreen=""
+            loading="lazy">
+          </iframe>
+        </section>
+
+        <section class="contact-form">
+          <h3>Contact Form</h3>
+          <form class="form" action="mailto:marco.mistretta@unifi.it" method="POST" enctype="text/plain">
+            <div class="input-wrapper">
+              <input type="text" name="subject" class="form-input" placeholder="Title" required>
+              <input type="email" name="email" class="form-input" placeholder="Email address" required>
+            </div>
+            <textarea name="body" class="form-input" placeholder="Your Message" required></textarea>
+            <button class="form-btn" type="submit">
+              <ion-icon name="paper-plane"></ion-icon>
+              <span>Send Message</span>
+            </button>
+          </form>
+        </section>
+      </article>
+    </section>
+
+  </main>
+
+  <!-- Custom JS -->
+  <script src="./assets/js/script.js"></script>
 </body>
 </html>
