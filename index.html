@@ -113,7 +113,7 @@
             <button class="navbar-link  active" data-nav-link>About</button>
           </li>
 
-          <a class="navbar-item" href="https://github.com/marcomistretta/marcomistretta/blob/main/CV_Marco_Mistretta.pdf">
+          <a class="navbar-item" href="https://raw.githubusercontent.com/marcomistretta/marcomistretta/main/CV_Marco_Mistretta.pdf">
             <button class="navbar-link" data-nav-link>CV</button>
           </a>
 
@@ -215,7 +215,6 @@
           <div class="scroll-container">
             <button class="scroll-button left">&#8249;</button>
             <ul class="blog-posts-list">
-
               <li class="blog-post-item">
                 <a href="https://openreview.net/forum?id=VVVfuIcmKR">
                   <figure class="blog-banner-box">
@@ -328,7 +327,7 @@
           }
 
           .blog-post-item {
-            flex: 0 0 calc(60%); /* Reduced width for more items visibility */
+            flex: 0 0 calc(60%);
             scroll-snap-align: start;
             background: #ffffff;
             border: 1px solid #ddd;
@@ -343,9 +342,15 @@
             box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
           }
 
+          .blog-banner-box {
+            aspect-ratio: 4 / 3; /* Set consistent aspect ratio */
+            overflow: hidden;
+          }
+
           .blog-banner-box img {
             width: 100%;
-            height: auto;
+            height: 100%;
+            object-fit: cover;
             display: block;
           }
 
