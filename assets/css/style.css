@@ -1963,12 +1963,86 @@ textarea.form-input::-webkit-resizer { display: none; }
 
   .social-list { justify-content: center; }
 
-
-
-  /**
-	 * RESUME
-	 */
-
+  /*** RESUME */
   .timeline-text { max-width: 700px; }
 
 }
+
+.cv-carousel {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  margin: 16px 0;
+}
+
+.cv-carousel-images {
+  max-width: 80%;
+  overflow: hidden;
+}
+
+.cv-carousel-images img {
+  width: 100%;
+  border-radius: 8px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.cv-carousel-button {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: rgba(0, 0, 0, 0.6);
+  color: #fff;
+  border: none;
+  border-radius: 50%;
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 10;
+  outline: none;
+  transition: background 0.3s ease;
+}
+
+.cv-carousel-button:hover {
+  background: rgba(0, 0, 0, 0.8);
+}
+
+.cv-carousel-button.left {
+  left: 16px;
+}
+
+.cv-carousel-button.right {
+  right: 16px;
+}
+
+#pageIndicator {
+  text-align: center;
+  margin-top: 8px;
+  font-size: 1rem;
+  color: #555;
+}
+
+.cv-download-button {
+  background-color: #007bff;
+  color: #fff;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 8px;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.cv-download-button:hover {
+  background-color: #0056b3;
+}
+
+.cv-download-button:focus {
+  outline: none;
+  box-shadow: 0 0 5px rgba(0, 123, 255, 0.5);
+}
+
+

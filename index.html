@@ -113,9 +113,9 @@
             <button class="navbar-link  active" data-nav-link>About</button>
           </li>
 
-          <a class="navbar-item" href="https://raw.githubusercontent.com/marcomistretta/marcomistretta/main/CV_Marco_Mistretta.pdf">
-            <button class="navbar-link" data-nav-link>CV</button>
-          </a>
+          <li class="navbar-item">
+            <button class="navbar-link" data-nav-link onclick="confirmDownload()">CV</button>
+          </li>
 
           <li class="navbar-item">
             <button class="navbar-link" data-nav-link>Contact</button>
@@ -128,9 +128,14 @@
       <!--- #ABOUT -->
       <article class="about  active" data-page="about">
         <br>
+
         <header>
           <h2 class="h2 article-title"> </h2>
         </header>
+
+        <div class="title-wrapper">
+            <h3 class="h3">Professional Summary</h3>
+        </div>
 
         <section class="about-text">
           <p class="inline-block">
@@ -138,10 +143,10 @@
             currently doing my PhD at
             <a href="https://www.micc.unifi.it/" target="_blank" class="inline-block">MICC</a>
             in Florence, Italy under the supervision of the
-            <a href="https://www.micc.unifi.it/people/andrew-d-bagdanov/" target="_blank" class="inline-block">Prof. Andrew D. Bagdanov</a>.
+            <a href="https://scholar.google.com/citations?hl=en&user=_Fk4YUcAAAAJ" target="_blank" class="inline-block">Prof. Andrew D. Bagdanov</a>
 
             and
-            <a href="https://www.micc.unifi.it/people/marco-bertini/" target="_blank" class="inline-block">Prof. Marco Bertini</a>.
+            <a href="https://scholar.google.it/citations?user=SBm9ZpYAAAAJ&hl=en" target="_blank" class="inline-block">Prof. Marco Bertini.</a>
           <p>
             I’m passionate about exploring everything related to multimodal Vision-Language Models (like CLIP),
             from Natural Language Processing and Contrastive Self-Supervised Learning to Incremental Learning,
@@ -151,7 +156,6 @@
             Seeking a 2025 internship to contribute to innovative teams and apply expertise to real-world challenges!
           </p>
         </section>
-
 
         <!--- #NEWS -->
         <header>
@@ -203,13 +207,14 @@
         </section>
 
         <!-- Publications Section -->
+
         <header>
-          <h2 class="h2 article-title">Publications</h2>
+          <h2 class="h2 article-title"></h2>
         </header>
 
-        <section class="blog-posts">
-          <h3 class="h3">Recent Publications</h3>
-        </section>
+       <div class="title-wrapper">
+            <h3 class="h3">Recent Pubblications</h3>
+       </div>
 
         <section class="blog-posts">
           <div class="scroll-container">
@@ -486,6 +491,10 @@
 
         </section>
 
+        <header>
+          <h2 class="h2 article-title"></h2>
+        </header>
+
         <!--- #TEACHING ASSISTANT-->
         <section class="timeline">
 
@@ -533,54 +542,145 @@
 
       <!--- #CV -->
       <article class="cv" data-page="cv">
-
         <header>
-          <h2 class="h2 article-title">CV</h2>
+          <h2 class="h2 article-title">Curriculum Vitae</h2>
         </header>
-        <h3 class="h3"></h3>
+
+        <!-- Download Link Section -->
+        <div style="margin-bottom: 16px;">
+          <p style="margin-bottom: 8px; font-size: 1rem; color: #555; white-space: nowrap;">
+            You can view the CV below or download the
+            <a href="https://raw.githubusercontent.com/marcomistretta/marcomistretta/main/CV_Marco_Mistretta.pdf"
+               class="inline-block" style="text-decoration: underline;" download>latest version</a> here.
+          </p>
+        </div>
+
+
+        <!-- Carousel Section -->
+        <div class="cv-carousel">
+          <button class="cv-carousel-button left" onclick="prevPage()">&#8249;</button>
+          <div class="cv-carousel-images">
+            <img id="cvImage" src="./assets/cv/CV_Marco_Mistretta-1.png" alt="CV Page 1">
+          </div>
+          <button class="cv-carousel-button right" onclick="nextPage()">&#8250;</button>
+        </div>
+
+        <footer>
+          <p id="pageIndicator">Page 1 of 5</p>
+        </footer>
       </article>
+
+
+
 
       <!--- #CONTACT -->
       <article class="contact" data-page="contact">
 
         <header>
-          <h2 class="h2 article-title">Contact</h2>
+          <h2 class="h3 article-title">Contact</h2>
+        </header>
+
+        <ul class="contacts-list" style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
+          <!-- EMAIL-->
+          <li class="contact-item">
+            <div class="icon-box">
+              <a href="mailto:marco.mistretta@unifi.it">
+                <ion-icon name="mail-outline"></ion-icon>
+              </a>
+            </div>
+            <div class="contact-info">
+              <p class="contact-title">Email</p>
+              <a href="mailto:marco.mistretta@unifi.it" class="contact-link">marco.mistretta@unifi.it</a>
+            </div>
+          </li>
+
+          <!-- LINKEDIN -->
+          <li class="contact-item">
+            <div class="icon-box">
+              <a href="https://www.linkedin.com/in/marco-mistretta-0b02a021a">
+                <ion-icon name="logo-linkedin"></ion-icon>
+              </a>
+            </div>
+            <div class="contact-info">
+              <p class="contact-title">LinkedIn</p>
+              <a href="https://www.linkedin.com/in/marco-mistretta-0b02a021a" class="contact-link">Marco Mistretta</a>
+            </div>
+          </li>
+
+          <!-- GITHUB -->
+          <li class="contact-item">
+            <div class="icon-box">
+              <a href="https://github.com/marcomistretta">
+                <ion-icon name="logo-github"></ion-icon>
+              </a>
+            </div>
+            <div class="contact-info">
+              <p class="contact-title">GitHub</p>
+              <a href="https://github.com/marcomistretta" class="contact-link">marcomistretta</a>
+            </div>
+          </li>
+
+          <!-- GOOGLE SCHOLAR -->
+          <li class="contact-item">
+            <div class="icon-box">
+              <a href="https://scholar.google.com/citations?user=KMIb4eAAAAAJ&hl">
+                <ion-icon name="logo-google"></ion-icon>
+              </a>
+            </div>
+            <div class="contact-info">
+              <p class="contact-title">Google Scholar</p>
+              <a href="https://scholar.google.com/citations?user=KMIb4eAAAAAJ&hl" class="contact-link">Marco Mistretta</a>
+            </div>
+          </li>
+
+          <!-- INSTAGRAM -->
+          <li class="contact-item">
+            <div class="icon-box">
+              <a href="https://www.instagram.com/marcomistre99/">
+                <ion-icon name="logo-instagram"></ion-icon>
+              </a>
+            </div>
+            <div class="contact-info">
+              <p class="contact-title">Instagram</p>
+              <a href="https://www.instagram.com/marcomistre99/" class="contact-link">marco_mistretta</a>
+            </div>
+          </li>
+
+          <!-- TWITTER -->
+          <li class="contact-item">
+            <div class="icon-box">
+              <a href="https://x.com/mistretta_marco/">
+                <ion-icon name="logo-twitter"></ion-icon>
+              </a>
+            </div>
+            <div class="contact-info">
+              <p class="contact-title">Twitter</p>
+              <a href="https://x.com/mistretta_marco/" class="contact-link">marcomistre99</a>
+            </div>
+          </li>
+        </ul>
+
+        <br>
+         <header>
+          <h2 class="h3 article-title">Location</h2>
         </header>
 
         <section class="mapbox" data-mapbox>
           <figure>
             <iframe
-                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2879.586633445597!2d11.241967076669336!3d43.80218984278102!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x132a568690a6fcbd%3A0x160c07d67f93cb50!2sViale%20Giovanni%20Battista%20Morgagni%2C%2065%2C%2050134%20Firenze%20FI!5e0!3m2!1sit!2sit!4v1737730503952!5m2!1sit!2sit"
-                width="400"
-                height="300"
-                loading="lazy">
+              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2879.5947619533654!2d11.244644!3d43.8020212!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x132a568690f3c2f9%3A0xb064331e7914d106!2sMICC%20-%20Media%20Integration%20and%20Communication%20Center%20-%20UniFi!5e0!3m2!1sit!2sit!4v1737911219803!5m2!1sit!2sit"
+              width="400"
+              height="300"
+              style="border:0;"
+              allowfullscreen=""
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade">
             </iframe>
           </figure>
         </section>
 
-        <section class="contact-form">
 
-          <h3 class="h3 form-title">Contact Form</h3>
 
-          <form action="mailto:marco.mistretta@unifi.it" class="form" data-form>
-
-            <div class="input-wrapper">
-              <input type="text" name="subject" class="form-input" placeholder="Title" required data-form-input>
-
-              <input type="email" name="email" class="form-input" placeholder="Email address" required data-form-input>
-            </div>
-
-            <textarea name="body" class="form-input" placeholder="Your Message" required data-form-input></textarea>
-
-            <button class="form-btn" type="submit" data-form-btn>
-              <!-- todo implemnt ? -->
-              <ion-icon name="paper-plane"></ion-icon>
-              <span>Send Message</span>
-            </button>
-
-          </form>
-
-        </section>
 
       </article>
 

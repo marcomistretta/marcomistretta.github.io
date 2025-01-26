@@ -157,3 +157,51 @@ for (let i = 0; i < navigationLinks.length; i++) {
 
   });
 }
+
+// xxx unmute to activate the function again
+// function confirmDownload() {
+//   const userConfirmed = confirm("Do you want to download the CV?");
+//   if (userConfirmed) {
+//     // Redirect to the CV download URL
+//     window.location.href = "https://raw.githubusercontent.com/marcomistretta/marcomistretta/main/CV_Marco_Mistretta.pdf";
+//   }
+// }
+
+document.addEventListener("DOMContentLoaded", function () {
+  const cvImages = [
+    "./assets/cv/CV_Marco_Mistretta-1.png",
+    "./assets/cv/CV_Marco_Mistretta-2.png",
+  ];
+
+  let currentPage = 0;
+
+  function updateCVImage() {
+    const cvImage = document.getElementById("cvImage");
+    const pageIndicator = document.getElementById("pageIndicator");
+
+    cvImage.src = cvImages[currentPage];
+    pageIndicator.textContent = `Page ${currentPage + 1} of ${cvImages.length}`;
+  }
+
+  window.prevPage = function () {
+    currentPage = (currentPage - 1 + cvImages.length) % cvImages.length;
+    updateCVImage();
+  };
+
+  window.nextPage = function () {
+    currentPage = (currentPage + 1) % cvImages.length;
+    updateCVImage();
+  };
+
+  updateCVImage(); // Initialize the carousel with the first image
+});
+
+function downloadCV() {
+  const downloadURL = "https://raw.githubusercontent.com/marcomistretta/marcomistretta/main/CV_Marco_Mistretta.pdf";
+  const link = document.createElement("a");
+  link.href = downloadURL;
+  link.download = "CV_Marco_Mistretta.pdf";
+  document.body.appendChild(link);
+  link.click();
+  document.body.removeChild(link);
+}
