@@ -52,17 +52,77 @@
         <div class="separator"></div>
 
         <ul class="contacts-list">
-          <li class="contact-item">
-            <div class="icon-box">
-              <ion-icon name="mail-outline"></ion-icon>
-            </div>
 
+          <!-- EMAIL -->
+           <li class="contact-item">
+            <div class="icon-box">
+              <a href="#" onclick="copyToClipboard('marco.mistretta@unifi.it', this); event.preventDefault();">
+                <ion-icon name="mail-outline"></ion-icon>
+              </a>
+            </div>
             <div class="contact-info">
-              <p class="contact-title">Email</p>
-              <a href="mailto:marco.mistretta@unifi.it" class="contact-link">marco.mistretta@unifi.it</a>
+              <p class="contact-title">Institutional Email</p>
+              <a href="#" class="contact-link" onclick="copyToClipboard('marco.mistretta@unifi.it', this); event.preventDefault();">
+                marco.mistretta@unifi.it
+              </a>
             </div>
           </li>
 
+          <li class="contact-item">
+            <div class="icon-box">
+              <a href="#" onclick="copyToClipboard('marcomistretta99@gmail.com', this); event.preventDefault();">
+                <ion-icon name="mail-outline"></ion-icon>
+              </a>
+            </div>
+            <div class="contact-info">
+              <p class="contact-title">Personal Email</p>
+              <a href="#" class="contact-link" onclick="copyToClipboard('marcomistretta99@gmail.com', this); event.preventDefault();">
+                marcomistretta99@gmail.com
+              </a>
+            </div>
+          </li>
+
+          <!-- Pop-up Notification -->
+          <div class="popup" style="display: none; position: fixed; bottom: 20px; right: 20px; background: #333; color: white; padding: 10px 15px; border-radius: 5px; font-size: 14px; z-index: 1000;">
+            Email copied to clipboard!
+          </div>
+
+          <script>
+            function copyToClipboard(text, element) {
+              navigator.clipboard.writeText(text).then(() => {
+                showPopup(element);
+              }).catch(err => {
+                console.error("Could not copy text: ", err);
+              });
+            }
+
+            function showPopup(element) {
+              const popup = document.createElement("div");
+              popup.className = "popup";
+              popup.textContent = "Email copied to clipboard!";
+              popup.style.position = "absolute";
+              popup.style.background = "#333";
+              popup.style.color = "white";
+              popup.style.padding = "10px 15px";
+              popup.style.borderRadius = "5px";
+              popup.style.fontSize = "14px";
+              popup.style.zIndex = "1000";
+
+              // Positioning near the clicked element
+              const rect = element.getBoundingClientRect();
+              popup.style.top = rect.top + window.scrollY - 40 + "px"; // Above the element
+              popup.style.left = rect.left + "px";
+
+              document.body.appendChild(popup);
+
+              // Hide the popup after 2 seconds
+              setTimeout(() => {
+                popup.remove();
+              }, 2000);
+            }
+          </script>
+
+          <!-- LOCATION -->
           <li class="contact-item">
             <div class="icon-box">
               <ion-icon name="location-outline"></ion-icon>
@@ -139,21 +199,27 @@
 
         <section class="about-text">
           <p class="inline-block">
-            Hi, I'm Marco! I’m an AI enthusiast with a background in Computer Engineering and Artificial Intelligence,
-            currently doing my PhD at
-            <a href="https://www.micc.unifi.it/" target="_blank" class="inline-block">MICC</a>
-            in Florence, Italy under the supervision of the
+            <p>
+              Hi, I'm <b>Marco Mistretta</b>!
+            </p>
+            I’m a PhD student in Artificial Intelligence at
+            <a href="https://www.micc.unifi.it/" target="_blank" class="inline-block">MICC</a>,
+            University of Florence, working under the guidance of
             <a href="https://scholar.google.com/citations?hl=en&user=_Fk4YUcAAAAJ" target="_blank" class="inline-block">Prof. Andrew D. Bagdanov</a>
-
             and
-            <a href="https://scholar.google.it/citations?user=SBm9ZpYAAAAJ&hl=en" target="_blank" class="inline-block">Prof. Marco Bertini.</a>
+            <a href="https://scholar.google.it/citations?user=SBm9ZpYAAAAJ&hl=en" target="_blank" class="inline-block">Prof. Marco Bertini</a>.
           <p>
-            I’m passionate about exploring everything related to multimodal Vision-Language Models (like CLIP),
-            from Natural Language Processing and Contrastive Self-Supervised Learning to Incremental Learning,
-            Few-Shot Adaptation, Prompt Learning, and lately, Test-Time Adaptation.
+             With a background in Computer Engineering and AI, my research focuses on pushing the boundaries of <b>Multimodal Vision-Language Models</b> (like CLIP) and their real-world applications.
           </p>
+           <p>
+             My expertise spans from Natural Language Processing, Contrastive Self-Supervised Learning, Incremental Learning, Few-Shot Adaptation, Prompt Learning, to Test-Time Adaptation.
+             This expertise is demonstrated through <b>my first author publications</b> in top-tier venues, including
+             one <a href="https://arxiv.org/abs/2407.03056" target="_blank" class="inline-block">ECCV</a>, (main conference),
+             one <a href="https://arxiv.org/abs/2410.17827" target="_blank" class="inline-block">NeurIPS</a>, workshop, and
+             one <a href="https://openreview.net/forum?id=VVVfuIcmKR" target="_blank" class="inline-block">ICLR</a>, (main conference).
+             These works reflect my dedication to solving challenging problems and advancing the field of AI.          </p>
           <p>
-            Seeking a 2025 internship to contribute to innovative teams and apply expertise to real-world challenges!
+            <b>Seeking a 2025 internship</b> to contribute to innovative teams and apply expertise to real-world challenges!
           </p>
         </section>
 
@@ -176,12 +242,19 @@
              <li class="timeline-item">
               <h4 class="h4 timeline-item-title"> Jan, 2025	</h4>
               <p class="timeline-text">
-                A paper on multimodal VLMs representation is accepted at ICLR 2025.
+                A paper on multimodal VLMs representation is accepted at <b>ICLR 2025</b>.
               </p>
             </li>
 
-               <li class="timeline-item">
-              <h4 class="h4 timeline-item-title"> Jan, 2025	</h4>
+            <li class="timeline-item">
+              <h4 class="h4 timeline-item-title"> Sep, 2024	</h4>
+              <p class="timeline-text">
+                Presented a paper on prompt learning at <b>ECCV 2024</b>.
+              </p>
+            </li>
+
+            <li class="timeline-item">
+              <h4 class="h4 timeline-item-title"> Aug, 2024	</h4>
               <p class="timeline-text">
                 KDPL
                 <a href="https://github.com/miccunifi/KDPL" target="_blank" class="inline-block">source code</a>
@@ -190,16 +263,9 @@
             </li>
 
             <li class="timeline-item">
-              <h4 class="h4 timeline-item-title"> Sept, 2024	</h4>
-              <p class="timeline-text">
-                Presented a paper on prompt learning at ECCV 2024.
-              </p>
-            </li>
-
-            <li class="timeline-item">
               <h4 class="h4 timeline-item-title"> Dec, 2023	</h4>
               <p class="timeline-text">
-                Presented a paper on continual learning at NeurIPS 2023.
+                Presented a paper on continual learning at <b>NeurIPS 2023</b>.
               </p>
             </li>
           </ol>
@@ -456,10 +522,10 @@
           <ol class="timeline-list">
 
             <li class="timeline-item">
-              <h4 class="h4 timeline-item-title">University of Florence, Florence, Italy</h4>
+              <h4 class="h4 timeline-item-title">PhD student in Artificial Intelligence</h4>
               <span>Nov, 2023 — Present</span>
               <p class="timeline-text">
-                PhD student in Artificial Intelligence
+                University of Florence, Florence, Italy
               </p>
               <p class="timeline-text">
                 Topic: Multimodal Vision-Language Models, Incremental Learning, Prompt Learning.
@@ -467,20 +533,20 @@
             </li>
 
             <li class="timeline-item">
-              <h4 class="h4 timeline-item-title">University of Florence, Florence, Italy</h4>
+              <h4 class="h4 timeline-item-title">M.S. in Artificial Intelligence</h4>
               <span>Sep, 2021 — Jul 2023</span>
               <p class="timeline-text">
-                M.S. in Artificial Intelligence
+                University of Florence, Florence, Italy
               </p>
               <p class="timeline-text">
                 Thesis: "RE-Tune - Incremental Fine-Tuning of Biomedical Vision-Language Models"
             </li>
 
             <li class="timeline-item">
-              <h4 class="h4 timeline-item-title">University of Florence, Florence, Italy</h4>
+              <h4 class="h4 timeline-item-title">B.S. in Computer Science and Engineering</h4>
               <span>Sep, 2018 — Sep, 2021</span>
               <p class="timeline-text">
-                B.S. in Computer Science and Engineering
+                University of Florence, Florence, Italy
               </p>
               <p class="timeline-text">
                 Thesis: "Scarlatti-Gen - AI-Driven Sonata Generation Using Weighted Graphs and CNNs"
@@ -585,15 +651,71 @@
           <!-- EMAIL-->
           <li class="contact-item">
             <div class="icon-box">
-              <a href="mailto:marco.mistretta@unifi.it">
+              <a href="#" onclick="copyToClipboard('marco.mistretta@unifi.it', this); event.preventDefault();">
                 <ion-icon name="mail-outline"></ion-icon>
               </a>
             </div>
             <div class="contact-info">
-              <p class="contact-title">Email</p>
-              <a href="mailto:marco.mistretta@unifi.it" class="contact-link">marco.mistretta@unifi.it</a>
+              <p class="contact-title">Institutional Email</p>
+              <a href="#" class="contact-link" onclick="copyToClipboard('marco.mistretta@unifi.it', this); event.preventDefault();">
+                marco.mistretta@unifi.it
+              </a>
             </div>
           </li>
+
+          <li class="contact-item">
+            <div class="icon-box">
+              <a href="#" onclick="copyToClipboard('marcomistretta99@gmail.com', this); event.preventDefault();">
+                <ion-icon name="mail-outline"></ion-icon>
+              </a>
+            </div>
+            <div class="contact-info">
+              <p class="contact-title">Personal Email</p>
+              <a href="#" class="contact-link" onclick="copyToClipboard('marcomistretta99@gmail.com', this); event.preventDefault();">
+                marcomistretta99@gmail.com
+              </a>
+            </div>
+          </li>
+
+          <!-- Pop-up Notification -->
+          <div class="popup" style="display: none; position: fixed; bottom: 20px; right: 20px; background: #333; color: white; padding: 10px 15px; border-radius: 5px; font-size: 14px; z-index: 1000;">
+            Email copied to clipboard!
+          </div>
+
+          <script>
+            function copyToClipboard(text, element) {
+              navigator.clipboard.writeText(text).then(() => {
+                showPopup(element);
+              }).catch(err => {
+                console.error("Could not copy text: ", err);
+              });
+            }
+
+            function showPopup(element) {
+              const popup = document.createElement("div");
+              popup.className = "popup";
+              popup.textContent = "Email copied to clipboard!";
+              popup.style.position = "absolute";
+              popup.style.background = "#333";
+              popup.style.color = "white";
+              popup.style.padding = "10px 15px";
+              popup.style.borderRadius = "5px";
+              popup.style.fontSize = "14px";
+              popup.style.zIndex = "1000";
+
+              // Positioning near the clicked element
+              const rect = element.getBoundingClientRect();
+              popup.style.top = rect.top + window.scrollY - 40 + "px"; // Above the element
+              popup.style.left = rect.left + "px";
+
+              document.body.appendChild(popup);
+
+              // Hide the popup after 2 seconds
+              setTimeout(() => {
+                popup.remove();
+              }, 2000);
+            }
+          </script>
 
           <!-- LINKEDIN -->
           <li class="contact-item">
