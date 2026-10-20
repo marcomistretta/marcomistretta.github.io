@@ -101,7 +101,7 @@
   font-size: var(--fs-7);
 }
 
-@media (min-width: 768px) {
+@media (min-width: 1024px) {
   .highlights { grid-template-columns: repeat(3, 1fr); }
 }
 
@@ -446,4 +446,166 @@ a.publication-banner { display: block; }
 
 @media (min-width: 1024px) {
   .site-footer { padding-bottom: 20px; }
+}
+
+
+
+/*-----------------------------------*\
+  #LAYOUT – proportions and phone layout
+\*-----------------------------------*/
+
+/* readable line length for prose on wide screens */
+.about-text p,
+.publications-intro,
+.location-text { max-width: 72ch; }
+
+/* role text under the name was 11px */
+.info-content .title { font-size: 12px; line-height: 1.5; }
+
+/* bigger tap targets for the sidebar icons */
+.social-list { gap: 6px; padding-left: 0; }
+
+.social-item .social-link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  font-size: 20px;
+  border-radius: 10px;
+}
+
+.social-item .social-link:hover { color: var(--orange-yellow-crayola); background: var(--onyx); }
+
+.show-more-btn { padding: 10px 0; }
+
+/* publication figures keep their proportions instead of a fixed 240px box */
+.publication-banner {
+  height: auto;
+  aspect-ratio: 16 / 9;
+}
+
+.publication-banner img { width: 100%; height: 100%; }
+
+/* nav labels: short on phones, full on larger screens */
+.navbar-link .nav-long { display: none; }
+.navbar-link ion-icon:not(.icon-moon):not(.icon-sun) { display: none; }
+
+@media (max-width: 579px) {
+
+  /* app-style bottom tab bar with icons */
+  .navbar {
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+
+  .navbar-list {
+    flex-wrap: nowrap;
+    justify-content: space-around;
+    padding: 0 4px;
+  }
+
+  .navbar-item { flex: 1; }
+
+  .navbar-link {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+    width: 100%;
+    padding: 10px 0 9px;
+    font-size: 11px;
+    font-weight: var(--fw-500);
+    text-align: center;
+  }
+
+  .navbar-link ion-icon:not(.icon-moon):not(.icon-sun),
+  .theme-toggle .icon-moon { display: block; }
+
+  .navbar-link ion-icon { font-size: 22px; }
+
+  :root[data-theme="dark"] .theme-toggle .icon-moon { display: none; }
+
+  .theme-toggle { font-size: 11px; }
+
+  /* tighter page gutters so content gets more width */
+  main { margin-left: 10px; margin-right: 10px; }
+
+  .sidebar,
+  article { padding: 18px 16px; }
+
+  .article-title { margin-bottom: 24px; }
+
+  .title-wrapper { margin-top: 32px; margin-bottom: 14px; }
+
+  /* compact header card */
+  .avatar-box img { width: 64px; height: 64px; object-fit: cover; }
+
+  .info-content .name { font-size: 18px; margin-bottom: 6px; }
+
+  .info-content .title { padding: 4px 10px; font-size: 11.5px; }
+
+  /* filters scroll sideways on one row */
+  .pub-filters {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+    margin-left: -16px;
+    margin-right: -16px;
+    padding: 0 16px 4px;
+  }
+
+  .pub-filters::-webkit-scrollbar { display: none; }
+
+  .pub-filter { flex-shrink: 0; padding: 8px 14px; }
+
+  .publication-content { padding: 18px 16px; }
+
+  .publication-abstract { font-size: var(--fs-7); }
+
+  .publication-links { gap: 8px; }
+
+  .publication-link { padding: 8px 12px; }
+
+  /* carousel cards nearly full width */
+  .scroll-container .blog-post-item { flex-basis: 88%; }
+
+  .cv-actions { flex-direction: column; align-items: stretch; }
+
+  .cv-buttons .publication-link { flex: 1; justify-content: center; }
+
+  .toast { bottom: calc(80px + env(safe-area-inset-bottom)); }
+
+  .site-footer { padding-bottom: calc(80px + env(safe-area-inset-bottom)); }
+}
+
+@media (min-width: 580px) {
+  .navbar-link .nav-short { display: none; }
+  .navbar-link .nav-long { display: inline; }
+}
+
+
+/* below 1024px the highlights are one compact list instead of three cards */
+@media (max-width: 1023px) {
+  .highlights {
+    gap: 0;
+    border: 1px solid var(--jet);
+    border-radius: 14px;
+    background: var(--border-gradient-onyx-info);
+    box-shadow: var(--shadow-1);
+    overflow: hidden;
+  }
+
+  .highlight-card {
+    padding: 11px 14px;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+    background: none;
+  }
+
+  .highlight-card + .highlight-card { border-top: 1px solid var(--jet); }
+
+  .highlight-card ion-icon { font-size: 20px; }
+
+  .highlight-value { font-size: var(--fs-6); }
 }
