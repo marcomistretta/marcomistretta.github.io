@@ -8,8 +8,10 @@
   <meta name="author" content="Marco Mistretta">
   <link rel="canonical" href="https://marcomistretta.github.io/">
   <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#fbfbfd" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
 
-  <!--- social previews -->
+  <!-- social previews -->
   <meta property="og:type" content="profile">
   <meta property="og:title" content="Marco Mistretta">
   <meta property="og:description" content="Applied Scientist II at Amazon Alexa AI · PhD researcher in AI at MICC, University of Florence.">
@@ -37,886 +39,532 @@
   }
   </script>
 
-  <!--- apply the saved/system theme before first paint -->
+  <!-- apply a saved theme before first paint (default: follow the system) -->
   <script>
     (function () {
-      var theme = null;
-      try { theme = localStorage.getItem('theme'); } catch (e) {}
-      if (!theme) theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-      document.documentElement.dataset.theme = theme;
+      document.documentElement.classList.add('js');
+      try {
+        var theme = localStorage.getItem('theme');
+        if (theme === 'light' || theme === 'dark') document.documentElement.dataset.theme = theme;
+      } catch (e) {}
     })();
   </script>
 
-  <!--- favicon -->
-  <link rel="shortcut icon" href="./assets/images/me.png" type="image/x-icon">
+  <link rel="icon" href="./assets/images/me.png" type="image/png">
 
-  <!--- styles -->
-  <link rel="stylesheet" href="./assets/css/style.css?v=20261020c">
-  <link rel="stylesheet" href="./assets/css/extras.css?v=20261020c">
-
-  <!--- google font link -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="./assets/css/main.css?v=2026102101">
 </head>
 
 <body>
 
-  <!--- #MAIN -->
-  <main>
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+  <symbol id="i-github" viewBox="0 0 24 24"><path fill="currentColor" d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></symbol>
+  <symbol id="i-googlescholar" viewBox="0 0 24 24"><path fill="currentColor" d="M5.242 13.769L0 9.5 12 0l12 9.5-5.242 4.269C17.548 11.249 14.978 9.5 12 9.5c-2.977 0-5.548 1.748-6.758 4.269zM12 10a7 7 0 1 0 0 14 7 7 0 0 0 0-14z"/></symbol>
+  <symbol id="i-linkedin" viewBox="0 0 24 24"><path fill="currentColor" d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path fill="currentColor" d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/></symbol>
+  <symbol id="i-instagram" viewBox="0 0 24 24"><path fill="currentColor" d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7 8 6 8-6"/></g></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V6.5A2.5 2.5 0 0 0 13.5 4h-7A2.5 2.5 0 0 0 4 6.5v7A2.5 2.5 0 0 0 6.5 16H8"/></g></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></g></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" d="M4 9h16M4 15h16"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" d="m6 6 12 12M18 6 6 18"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19.5h14"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></g></symbol>
+  <symbol id="i-doc" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8Z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></g></symbol>
+</svg>
 
-    <!--- #SIDEBAR -->
-    <aside class="sidebar" data-sidebar>
+  <a class="skip-link" href="#main">Skip to content</a>
 
-      <div class="sidebar-info">
+  <!-- Global navigation -->
+  <header class="globalnav" data-nav>
+    <nav class="globalnav-inner" aria-label="Main">
+      <a href="#top" class="globalnav-name">Marco Mistretta</a>
 
-        <figure class="avatar-box">
-          <img src="./assets/images/profile.jpeg" alt="Marco Mistretta" width="80">
-        </figure>
+      <ul class="globalnav-links" id="nav-links">
+        <li><a href="#about">About</a></li>
+        <li><a href="#research">Research</a></li>
+        <li><a href="#publications">Publications</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#cv">CV</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
 
-        <div class="info-content">
-          <h1 class="name" title="Marco Mistretta">Marco Mistretta</h1>
-
-          <div class="title">
-            <p>Applied Scientist II – <strong>Amazon Alexa AI</strong></p>
-            <p>Ph.D. student in AI at <strong>MICC</strong></p>
-          </div>
-        </div>
-
-        <button class="info_more-btn" data-sidebar-btn aria-label="Show contacts">
-          <span>Show Contacts</span>
-          <ion-icon name="chevron-down"></ion-icon>
+      <div class="globalnav-actions">
+        <button class="icon-btn" data-theme-toggle aria-label="Switch between light and dark mode" title="Light / dark">
+          <svg class="icon icon-moon" aria-hidden="true"><use href="#i-moon"/></svg>
+          <svg class="icon icon-sun" aria-hidden="true"><use href="#i-sun"/></svg>
         </button>
-
+        <button class="icon-btn menu-btn" data-menu-toggle aria-label="Open menu" aria-expanded="false" aria-controls="nav-links">
+          <svg class="icon icon-menu" aria-hidden="true"><use href="#i-menu"/></svg>
+          <svg class="icon icon-close" aria-hidden="true"><use href="#i-close"/></svg>
+        </button>
       </div>
+    </nav>
+  </header>
 
-      <div class="sidebar-info_more">
-        <div class="separator"></div>
+  <main id="main">
 
-        <ul class="contacts-list">
-          <li class="contact-item">
-            <div class="icon-box">
-              <ion-icon name="mail-outline"></ion-icon>
-            </div>
-            <div class="contact-info">
-              <p class="contact-title">Email</p>
-              <a href="mailto:marco.mistretta@unifi.it" class="contact-link">marco.mistretta@unifi.it</a>
-            </div>
-          </li>
-
-          <li class="contact-item">
-            <div class="icon-box">
-              <ion-icon name="location-outline"></ion-icon>
-            </div>
-            <div class="contact-info">
-              <p class="contact-title">Location</p>
-              <address>Turin, Italy</address>
-            </div>
-          </li>
-        </ul>
-
-        <div class="separator"></div>
-
-        <ul class="social-list">
-          <li class="social-item">
-            <a href="https://github.com/marcomistretta" class="social-link" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub">
-              <ion-icon name="logo-github"></ion-icon>
-            </a>
-          </li>
-          <li class="social-item">
-            <a href="https://scholar.google.com/citations?user=KMIb4eAAAAAJ" class="social-link" target="_blank" rel="noopener" aria-label="Google Scholar" title="Google Scholar">
-              <ion-icon name="school-outline"></ion-icon>
-            </a>
-          </li>
-          <li class="social-item">
-            <a href="https://www.linkedin.com/in/marco-mistretta-0b02a021a" class="social-link" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn">
-              <ion-icon name="logo-linkedin"></ion-icon>
-            </a>
-          </li>
-          <li class="social-item">
-            <a href="https://x.com/mistretta_marco" class="social-link" target="_blank" rel="noopener" aria-label="X (Twitter)" title="X (Twitter)">
-              <ion-icon name="logo-twitter"></ion-icon>
-            </a>
-          </li>
-          <li class="social-item">
-            <a href="./assets/cv/Marco_Mistretta_CV_October_2026.pdf" class="social-link" target="_blank" aria-label="CV (PDF)" title="CV (PDF)">
-              <ion-icon name="document-text-outline"></ion-icon>
-            </a>
-          </li>
-        </ul>
-
-      </div>
-
-    </aside>
-
-
-    <!--- #main-content -->
-    <div class="main-content">
-
-      <!--- #NAVBAR -->
-      <nav class="navbar">
-        <ul class="navbar-list">
-          <li class="navbar-item">
-            <button class="navbar-link active" data-nav-link="about"><ion-icon name="person-outline" aria-hidden="true"></ion-icon><span>About</span></button>
-          </li>
-          <li class="navbar-item">
-            <button class="navbar-link" data-nav-link="publications"><ion-icon name="library-outline" aria-hidden="true"></ion-icon><span class="nav-short">Papers</span><span class="nav-long">Publications</span></button>
-          </li>
-          <li class="navbar-item">
-            <button class="navbar-link" data-nav-link="cv"><ion-icon name="document-text-outline" aria-hidden="true"></ion-icon><span>CV</span></button>
-          </li>
-          <li class="navbar-item">
-            <button class="navbar-link" data-nav-link="contact"><ion-icon name="mail-outline" aria-hidden="true"></ion-icon><span>Contact</span></button>
-          </li>
-          <li class="navbar-item">
-            <button class="navbar-link theme-toggle" data-theme-toggle aria-label="Toggle dark mode" title="Toggle dark mode">
-              <ion-icon name="moon-outline" class="icon-moon"></ion-icon>
-              <ion-icon name="sunny-outline" class="icon-sun"></ion-icon>
-              <span class="nav-short">Theme</span>
-            </button>
-          </li>
-        </ul>
-      </nav>
-
-
-      <!--- #ABOUT -->
-      <article class="about active" data-page="about">
-
-        <header>
-          <h2 class="h2 article-title">About</h2>
-        </header>
-
-        <section class="about-text">
-          <p>
-            I'm an <b>Applied Scientist II at Amazon Alexa AI</b> in Turin, Italy, where I work on large language models that make Alexa smarter for millions of users worldwide.
-          </p>
-          <p>
-            I'm also a <b>PhD researcher in Artificial Intelligence</b> at <a href="https://www.micc.unifi.it/" target="_blank" rel="noopener" class="inline-block">MICC</a>, University of Florence, advised by <a href="https://scholar.google.com/citations?hl=en&user=_Fk4YUcAAAAJ" target="_blank" rel="noopener" class="inline-block">Prof. Andrew D. Bagdanov</a> and <a href="https://scholar.google.it/citations?user=SBm9ZpYAAAAJ&hl=en" target="_blank" rel="noopener" class="inline-block">Prof. Marco Bertini</a>.
-            Before joining Alexa, I was an <b>Applied Scientist Intern at Amazon</b> (Rufus team, London), where I fine-tuned, evaluated and deployed multimodal LLMs for <a href="https://www.aboutamazon.com/news/retail/amazon-rufus" target="_blank" rel="noopener" class="inline-block">Amazon Rufus</a>.
-          </p>
-        </section>
-
-        <!--- Highlights -->
-        <ul class="highlights">
-          <li class="highlight-card">
-            <ion-icon name="sparkles-outline"></ion-icon>
-            <div>
-              <p class="highlight-value">Applied Scientist II</p>
-              <p class="highlight-label">Amazon Alexa AI · LLMs</p>
-            </div>
-          </li>
-          <li class="highlight-card">
-            <ion-icon name="ribbon-outline"></ion-icon>
-            <div>
-              <p class="highlight-value">6 top-tier papers</p>
-              <p class="highlight-label">NeurIPS · CVPR · ICLR · ECCV</p>
-            </div>
-          </li>
-          <li class="highlight-card">
-            <ion-icon name="school-outline"></ion-icon>
-            <div>
-              <p class="highlight-value">PhD in AI</p>
-              <p class="highlight-label">MICC · University of Florence</p>
-            </div>
-          </li>
-        </ul>
-
-        <!--- Research Interests -->
-        <div class="title-wrapper">
-          <div class="icon-box">
-            <ion-icon name="telescope-outline"></ion-icon>
-          </div>
-          <h3 class="h3">Research Interests</h3>
+    <!-- Hero -->
+    <section class="hero" id="top">
+      <div class="container hero-inner">
+        <img class="hero-photo" src="./assets/images/profile.jpeg" alt="Portrait of Marco Mistretta" width="160" height="160">
+        <p class="eyebrow">Applied Scientist II · Amazon Alexa AI</p>
+        <h1 class="hero-title">Marco Mistretta</h1>
+        <p class="hero-subtitle">
+          Building large language and vision-language models.<br class="hide-sm">
+          PhD researcher in AI at MICC, University of Florence.
+        </p>
+        <div class="hero-ctas">
+          <a href="#publications" class="btn btn-primary">View publications</a>
+          <a href="./assets/cv/Marco_Mistretta_CV_October_2026.pdf" class="btn btn-secondary" target="_blank">Download CV</a>
         </div>
+        <ul class="social-row" aria-label="Profiles">
+          <li><a href="https://scholar.google.com/citations?user=KMIb4eAAAAAJ" target="_blank" rel="noopener" aria-label="Google Scholar" title="Google Scholar"><svg class="icon"><use href="#i-googlescholar"/></svg></a></li>
+          <li><a href="https://github.com/marcomistretta" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub"><svg class="icon"><use href="#i-github"/></svg></a></li>
+          <li><a href="https://www.linkedin.com/in/marco-mistretta-0b02a021a" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn"><svg class="icon"><use href="#i-linkedin"/></svg></a></li>
+          <li><a href="https://x.com/mistretta_marco" target="_blank" rel="noopener" aria-label="X (Twitter)" title="X (Twitter)"><svg class="icon"><use href="#i-x"/></svg></a></li>
+          <li><a href="mailto:marco.mistretta@unifi.it" aria-label="Email" title="Email"><svg class="icon"><use href="#i-mail"/></svg></a></li>
+        </ul>
+      </div>
+    </section>
 
-        <section class="about-text">
-          <p>
-            My research focuses on <b>Multimodal Vision-Language Models</b> (VLMs) like CLIP and <b>Large Language Models</b>, and their practical applications. I work on fundamental problems in:
-          </p>
-          <ul class="research-interests-list">
-            <li><b>Multimodal Representation Learning:</b> Understanding and bridging modality gaps in vision-language models</li>
-            <li><b>Multimodal &amp; Large Language Models:</b> Fine-tuning, evaluating and deploying LLMs and MLLMs at scale</li>
-            <li><b>Prompt Learning &amp; Knowledge Distillation:</b> Improving zero-shot generalization without labeled data</li>
-            <li><b>Continual Learning:</b> Enabling models to learn incrementally while preventing catastrophic forgetting</li>
-            <li><b>Few-Shot &amp; Test-Time Adaptation:</b> Efficient model adaptation with minimal supervision</li>
+    <!-- About -->
+    <section class="section section-alt" id="about">
+      <div class="container">
+        <h2 class="section-title reveal">About.</h2>
+        <div class="about-grid">
+          <div class="about-text reveal">
+            <p class="lead">
+              I'm an <strong>Applied Scientist II at Amazon Alexa AI</strong> in Turin, Italy, where I work on large language models that make Alexa smarter for millions of users worldwide.
+            </p>
+            <p>
+              I'm also a PhD researcher in Artificial Intelligence at <a href="https://www.micc.unifi.it/" target="_blank" rel="noopener">MICC</a>, University of Florence, advised by <a href="https://scholar.google.com/citations?hl=en&user=_Fk4YUcAAAAJ" target="_blank" rel="noopener">Prof. Andrew D. Bagdanov</a> and <a href="https://scholar.google.it/citations?user=SBm9ZpYAAAAJ&hl=en" target="_blank" rel="noopener">Prof. Marco Bertini</a>. Before joining Alexa, I was an Applied Scientist Intern with the <a href="https://www.aboutamazon.com/news/retail/amazon-rufus" target="_blank" rel="noopener">Amazon Rufus</a> team in London, fine-tuning, evaluating and deploying multimodal LLMs.
+            </p>
+          </div>
+          <ul class="stats reveal">
+            <li class="stat">
+              <span class="stat-value">6</span>
+              <span class="stat-label">papers at NeurIPS, CVPR, ICLR and ECCV</span>
+            </li>
+            <li class="stat">
+              <span class="stat-value">2</span>
+              <span class="stat-label">papers accepted at NeurIPS 2026</span>
+            </li>
+            <li class="stat">
+              <span class="stat-value">200+</span>
+              <span class="stat-label">students taught in C/C++ and Python</span>
+            </li>
           </ul>
-        </section>
+        </div>
+      </div>
+    </section>
 
-        <!--- #NEWS -->
-        <section class="timeline">
+    <!-- Research -->
+    <section class="section" id="research">
+      <div class="container">
+        <h2 class="section-title reveal">Research.</h2>
+        <p class="section-intro reveal">
+          I study <strong>multimodal vision-language models</strong> such as CLIP and <strong>large language models</strong>: how their representations align across modalities, and how to adapt them efficiently without forgetting what they already know.
+        </p>
+        <ul class="tiles">
+          <li class="tile reveal">
+            <h3>Multimodal representations</h3>
+            <p>Understanding and bridging modality gaps in vision-language models.</p>
+          </li>
+          <li class="tile reveal">
+            <h3>Language &amp; multimodal LLMs</h3>
+            <p>Fine-tuning, evaluating and deploying LLMs and MLLMs at scale.</p>
+          </li>
+          <li class="tile reveal">
+            <h3>Prompt learning &amp; distillation</h3>
+            <p>Improving zero-shot generalization without labeled data.</p>
+          </li>
+          <li class="tile reveal">
+            <h3>Continual learning</h3>
+            <p>Learning incrementally while preventing catastrophic forgetting.</p>
+          </li>
+          <li class="tile reveal">
+            <h3>Few-shot &amp; test-time adaptation</h3>
+            <p>Efficient model adaptation with minimal supervision.</p>
+          </li>
+        </ul>
 
-          <div class="title-wrapper">
-            <div class="icon-box">
-              <ion-icon name="newspaper-outline"></ion-icon>
-            </div>
-            <h3 class="h3">News</h3>
-          </div>
+        <h3 class="subsection-title reveal" id="news">Latest news</h3>
+        <ol class="news reveal">
+          <li><time>Sep 2026</time><p>Two papers accepted at <strong>NeurIPS 2026</strong>: <a href="https://miccunifi.github.io/WASP" target="_blank" rel="noopener">WASP</a> (main track) and GeoBiaset (Evaluations &amp; Datasets track).</p></li>
+          <li><time>Jul 2026</time><p>Joined <strong>Amazon Alexa AI</strong> in Turin as an Applied Scientist II, working on LLMs for Alexa.</p></li>
+          <li><time>Feb 2026</time><p><a href="https://arxiv.org/abs/2603.19862" target="_blank" rel="noopener">IsoCLIP</a>, on intra-modal alignment in CLIP, is accepted at <strong>CVPR 2026</strong>.</p></li>
+          <li><time>Jan 2026</time><p><a href="https://openreview.net/forum?id=PyfV9tFmdR" target="_blank" rel="noopener">SpectralGCD</a>, on generalized category discovery, is accepted at <strong>ICLR 2026</strong>.</p></li>
+          <li><time>Jul 2025</time><p>Started an Applied Scientist Internship with the <strong>Amazon Rufus</strong> team in London (until Dec 2025).</p></li>
+          <li class="news-more"><time>Jan 2025</time><p><a href="https://openreview.net/forum?id=VVVfuIcmKR" target="_blank" rel="noopener">Cross the Gap</a>, on intra-modal misalignment in CLIP, is accepted at <strong>ICLR 2025</strong>.</p></li>
+          <li class="news-more"><time>Sep 2024</time><p>Presented <a href="https://arxiv.org/abs/2407.03056" target="_blank" rel="noopener">KDPL</a>, on unsupervised prompt learning, at <strong>ECCV 2024</strong> in Milan.</p></li>
+          <li class="news-more"><time>Aug 2024</time><p>KDPL <a href="https://github.com/miccunifi/KDPL" target="_blank" rel="noopener">source code</a> is available.</p></li>
+          <li class="news-more"><time>Dec 2023</time><p>Presented <a href="https://arxiv.org/abs/2410.17827" target="_blank" rel="noopener">RE-tune</a> at the <strong>NeurIPS 2023</strong> Medical Imaging workshop.</p></li>
+        </ol>
+        <button class="link-btn" data-news-toggle aria-expanded="false">Show older news</button>
+      </div>
+    </section>
 
-          <ol class="timeline-list">
-            <li class="timeline-item">
-              <h4 class="h4 timeline-item-title">Sep 2026</h4>
-              <p class="timeline-text">
-                Two papers accepted at <b>NeurIPS 2026</b>: <a href="https://miccunifi.github.io/WASP" target="_blank" rel="noopener" class="inline-block">WASP</a> (main track) and GeoBiaset (Evaluations &amp; Datasets track).
-              </p>
-            </li>
-            <li class="timeline-item">
-              <h4 class="h4 timeline-item-title">Jul 2026</h4>
-              <p class="timeline-text">
-                Joined <b>Amazon Alexa AI</b> in Turin as an Applied Scientist II, working on LLMs for Alexa.
-              </p>
-            </li>
-            <li class="timeline-item">
-              <h4 class="h4 timeline-item-title">Feb 2026</h4>
-              <p class="timeline-text">
-                <a href="https://arxiv.org/abs/2603.19862" target="_blank" rel="noopener" class="inline-block">IsoCLIP</a>, on intra-modal alignment in CLIP, is accepted at <b>CVPR 2026</b>.
-              </p>
-            </li>
-            <li class="timeline-item">
-              <h4 class="h4 timeline-item-title">Jan 2026</h4>
-              <p class="timeline-text">
-                <a href="https://openreview.net/forum?id=PyfV9tFmdR" target="_blank" rel="noopener" class="inline-block">SpectralGCD</a>, on generalized category discovery, is accepted at <b>ICLR 2026</b>.
-              </p>
-            </li>
-            <li class="timeline-item">
-              <h4 class="h4 timeline-item-title">Jul 2025 – Dec 2025</h4>
-              <p class="timeline-text">
-                Applied Scientist Internship with the <b>Amazon Rufus</b> team in London.
-              </p>
-            </li>
-            <li class="timeline-item news-more">
-              <h4 class="h4 timeline-item-title">Jan 2025</h4>
-              <p class="timeline-text">
-                <a href="https://openreview.net/forum?id=VVVfuIcmKR" target="_blank" rel="noopener" class="inline-block">Cross the Gap</a>, on intra-modal misalignment in CLIP, is accepted at <b>ICLR 2025</b>.
-              </p>
-            </li>
-            <li class="timeline-item news-more">
-              <h4 class="h4 timeline-item-title">Sep 2024</h4>
-              <p class="timeline-text">
-                Presented <a href="https://arxiv.org/abs/2407.03056" target="_blank" rel="noopener" class="inline-block">KDPL</a>, on unsupervised prompt learning, at <b>ECCV 2024</b> in Milan.
-              </p>
-            </li>
-            <li class="timeline-item news-more">
-              <h4 class="h4 timeline-item-title">Aug 2024</h4>
-              <p class="timeline-text">
-                KDPL <a href="https://github.com/miccunifi/KDPL" target="_blank" rel="noopener" class="inline-block">source code</a> is available!
-              </p>
-            </li>
-            <li class="timeline-item news-more">
-              <h4 class="h4 timeline-item-title">Dec 2023</h4>
-              <p class="timeline-text">
-                Presented <a href="https://arxiv.org/abs/2410.17827" target="_blank" rel="noopener" class="inline-block">RE-tune</a>, on continual learning for biomedical VLMs, at the <b>NeurIPS 2023</b> Medical Imaging workshop.
-              </p>
-            </li>
-          </ol>
+    <!-- Publications -->
+    <section class="section section-alt" id="publications">
+      <div class="container">
+        <h2 class="section-title reveal">Publications.</h2>
+        <p class="section-intro reveal">
+          Selected papers at top-tier AI venues. The full list is on <a href="https://scholar.google.com/citations?user=KMIb4eAAAAAJ" target="_blank" rel="noopener">Google Scholar</a>. <span class="muted">* equal contribution</span>
+        </p>
 
-          <button class="show-more-btn" data-news-toggle aria-expanded="false">
-            <span>Show older news</span>
-            <ion-icon name="chevron-down-outline"></ion-icon>
-          </button>
-
-        </section>
-
-        <!-- Recent publications -->
-        <div class="title-wrapper">
-          <div class="icon-box">
-            <ion-icon name="documents-outline"></ion-icon>
-          </div>
-          <h3 class="h3">Recent Publications</h3>
+        <div class="segmented reveal" role="group" aria-label="Filter publications">
+          <button class="segment active" data-filter="all" aria-pressed="true">All</button>
+          <button class="segment" data-filter="first" aria-pressed="false">First author</button>
+          <button class="segment" data-filter="2026" aria-pressed="false">2026</button>
+          <button class="segment" data-filter="2025" aria-pressed="false">2025</button>
+          <button class="segment" data-filter="2024" aria-pressed="false">2024</button>
+          <button class="segment" data-filter="2023" aria-pressed="false">2023</button>
         </div>
 
-        <section class="blog-posts">
-          <div class="scroll-container">
-            <button class="scroll-button left" aria-label="Scroll left">&#8249;</button>
-            <ul class="blog-posts-list">
+        <div class="papers">
 
-              <li class="blog-post-item">
-                <a href="https://miccunifi.github.io/WASP" target="_blank" rel="noopener">
-                  <figure class="blog-banner-box">
-                    <img src="./assets/paper_teasers/WASP.png" alt="WASP teaser figure" loading="lazy">
-                  </figure>
-                  <div class="blog-content">
-                    <div class="blog-meta">
-                      <p class="blog-category">NeurIPS 2026</p>
-                      <span>Main track</span>
-                    </div>
-                    <h4 class="h4 blog-item-title">WASP: Weakly Aligned Spatiotemporal Pairs for Fetal Brain MRI–Ultrasound Learning</h4>
-                    <p class="blog-text">Correnti F., Magrini G., <b>Mistretta M.</b>, Biondi N., Pala P., Ramalli A., Fiori S., Bagdanov A. D., Lenge M.</p>
-                  </div>
-                </a>
+          <article class="paper reveal" data-year="2026">
+            <a class="paper-media" href="https://miccunifi.github.io/WASP" target="_blank" rel="noopener" tabindex="-1">
+              <img src="./assets/paper_teasers/WASP.png" alt="WASP method overview" loading="lazy">
+            </a>
+            <div class="paper-body">
+              <p class="paper-venue">NeurIPS 2026 <span>Main track</span></p>
+              <h3 class="paper-title"><a href="https://miccunifi.github.io/WASP" target="_blank" rel="noopener">WASP: Weakly Aligned Spatiotemporal Pairs for Fetal Brain MRI–Ultrasound Learning</a></h3>
+              <p class="paper-authors">Correnti F., Magrini G., <strong>Mistretta M.</strong>, Biondi N., Pala P., Ramalli A., Fiori S., Bagdanov A. D., Lenge M.</p>
+              <p class="paper-abstract">Builds weakly aligned MRI–ultrasound pairs from unpaired fetal cohorts via optimal transport on clinical metadata, enabling cross-modal alignment without perfectly paired data.</p>
+              <p class="paper-links">
+                <a href="https://arxiv.org/abs/2610.04601" target="_blank" rel="noopener">arXiv</a>
+                <a href="https://miccunifi.github.io/WASP" target="_blank" rel="noopener">Project</a>
+                <a href="https://github.com/miccunifi/WASP" target="_blank" rel="noopener">Code</a>
+                <button data-bibtex="WASP">BibTeX</button>
+              </p>
+            </div>
+          </article>
+
+          <article class="paper reveal" data-year="2026">
+            <div class="paper-media">
+              <img src="./assets/paper_teasers/GeoBiaset.png" alt="GeoBiaset benchmark overview" loading="lazy">
+            </div>
+            <div class="paper-body">
+              <p class="paper-venue">NeurIPS 2026 <span>Evaluations &amp; Datasets</span></p>
+              <h3 class="paper-title">GeoBiaset: A Counterfactual Benchmark for Demographic Bias in World-Level Geolocalization</h3>
+              <p class="paper-authors">Niccoli N., Dani S., <strong>Mistretta M.</strong>, Bagdanov A. D., Bertini M., Seidenari L.</p>
+              <p class="paper-abstract">A counterfactual benchmark that measures demographic bias in world-level image geolocalization models.</p>
+              <p class="paper-links"><span class="muted">Paper &amp; dataset coming soon</span></p>
+            </div>
+          </article>
+
+          <article class="paper reveal" data-year="2026">
+            <a class="paper-media" href="https://arxiv.org/abs/2603.19862" target="_blank" rel="noopener" tabindex="-1">
+              <img src="./assets/paper_teasers/IsoCLIP.png" alt="IsoCLIP overview" loading="lazy">
+            </a>
+            <div class="paper-body">
+              <p class="paper-venue">CVPR 2026 <span>Main conference</span></p>
+              <h3 class="paper-title"><a href="https://arxiv.org/abs/2603.19862" target="_blank" rel="noopener">IsoCLIP: Decomposing CLIP Projectors for Efficient Intra-modal Alignment</a></h3>
+              <p class="paper-authors">Magistri S., Goswami D., <strong>Mistretta M.</strong>, Twardowski B., van de Weijer J., Bagdanov A. D.</p>
+              <p class="paper-abstract">Shows how CLIP projectors induce distinct inter- and intra-modal operators, and finds an approximately isotropic subspace where image and text are well aligned.</p>
+              <p class="paper-links">
+                <a href="https://arxiv.org/abs/2603.19862" target="_blank" rel="noopener">arXiv</a>
+                <a href="https://github.com/simomagi/IsoCLIP" target="_blank" rel="noopener">Code</a>
+                <button data-bibtex="IsoCLIP">BibTeX</button>
+              </p>
+            </div>
+          </article>
+
+          <article class="paper reveal" data-year="2026">
+            <a class="paper-media" href="https://openreview.net/forum?id=PyfV9tFmdR" target="_blank" rel="noopener" tabindex="-1">
+              <img src="./assets/paper_teasers/SpectralGCD.png" alt="SpectralGCD overview" loading="lazy">
+            </a>
+            <div class="paper-body">
+              <p class="paper-venue">ICLR 2026 <span>Main conference</span></p>
+              <h3 class="paper-title"><a href="https://openreview.net/forum?id=PyfV9tFmdR" target="_blank" rel="noopener">SpectralGCD: Spectral Concept Selection and Cross-modal Representation Learning for Generalized Category Discovery</a></h3>
+              <p class="paper-authors">Caselli L., <strong>Mistretta M.</strong>, Magistri S., Bagdanov A. D.</p>
+              <p class="paper-abstract">Represents images as mixtures over semantic concepts using CLIP cross-modal similarities, with spectral concept selection for generalized category discovery.</p>
+              <p class="paper-links">
+                <a href="https://openreview.net/forum?id=PyfV9tFmdR" target="_blank" rel="noopener">Paper</a>
+                <a href="https://arxiv.org/abs/2602.17395" target="_blank" rel="noopener">arXiv</a>
+                <a href="https://github.com/miccunifi/SpectralGCD" target="_blank" rel="noopener">Code</a>
+                <button data-bibtex="SpectralGCD">BibTeX</button>
+              </p>
+            </div>
+          </article>
+
+          <article class="paper reveal" data-year="2025" data-first>
+            <a class="paper-media" href="https://openreview.net/forum?id=VVVfuIcmKR" target="_blank" rel="noopener" tabindex="-1">
+              <img src="./assets/paper_teasers/OTI.png" alt="Cross the Gap overview" loading="lazy">
+            </a>
+            <div class="paper-body">
+              <p class="paper-venue">ICLR 2025 <span>Main conference · First author</span></p>
+              <h3 class="paper-title"><a href="https://openreview.net/forum?id=VVVfuIcmKR" target="_blank" rel="noopener">Cross the Gap: Exposing the Intra-modal Misalignment in CLIP via Modality Inversion</a></h3>
+              <p class="paper-authors"><strong>Mistretta M.*</strong>, Baldrati A.*, Agnolucci L.*, Bertini M., Bagdanov A. D.</p>
+              <p class="paper-abstract">Intra-modal similarities from off-the-shelf VLMs are misaligned; solving image-to-image and text-to-text retrieval inter-modally via modality inversion significantly improves performance.</p>
+              <p class="paper-links">
+                <a href="https://openreview.net/forum?id=VVVfuIcmKR" target="_blank" rel="noopener">Paper</a>
+                <a href="https://arxiv.org/abs/2502.04263" target="_blank" rel="noopener">arXiv</a>
+                <a href="https://github.com/miccunifi/Cross-the-Gap" target="_blank" rel="noopener">Code</a>
+                <a href="./assets/paper_slides/OTI_slides.pdf" target="_blank">Slides</a>
+                <a href="./assets/paper_poster/OTI_poster.pdf" target="_blank">Poster</a>
+                <button data-bibtex="OTI">BibTeX</button>
+              </p>
+            </div>
+          </article>
+
+          <article class="paper reveal" data-year="2024" data-first>
+            <a class="paper-media" href="https://arxiv.org/abs/2407.03056" target="_blank" rel="noopener" tabindex="-1">
+              <img src="./assets/paper_teasers/KDPL.png" alt="KDPL overview" loading="lazy">
+            </a>
+            <div class="paper-body">
+              <p class="paper-venue">ECCV 2024 <span>Main conference · First author</span></p>
+              <h3 class="paper-title"><a href="https://arxiv.org/abs/2407.03056" target="_blank" rel="noopener">KDPL: Improving Zero-shot Generalization of Learned Prompts via Unsupervised Knowledge Distillation</a></h3>
+              <p class="paper-authors"><strong>Mistretta M.*</strong>, Baldrati A.*, Bertini M., Bagdanov A. D.</p>
+              <p class="paper-abstract">Unsupervised prompt learning that needs no labels or even class names, improving generalization across domains, datasets and base-to-novel classes by distilling from stronger models.</p>
+              <p class="paper-links">
+                <a href="https://arxiv.org/abs/2407.03056" target="_blank" rel="noopener">Paper</a>
+                <a href="https://github.com/miccunifi/KDPL" target="_blank" rel="noopener">Code</a>
+                <a href="./assets/paper_slides/KDPL_slides.pdf" target="_blank">Slides</a>
+                <a href="./assets/paper_poster/KDPL_poster.pdf" target="_blank">Poster</a>
+                <button data-bibtex="KDPL">BibTeX</button>
+              </p>
+            </div>
+          </article>
+
+          <article class="paper reveal" data-year="2023" data-first>
+            <a class="paper-media" href="https://arxiv.org/abs/2410.17827" target="_blank" rel="noopener" tabindex="-1">
+              <img src="./assets/paper_teasers/RE-tune.png" alt="RE-tune overview" loading="lazy">
+            </a>
+            <div class="paper-body">
+              <p class="paper-venue">NeurIPS 2023 Workshop <span>Medical Imaging meets NeurIPS · First author</span></p>
+              <h3 class="paper-title"><a href="https://arxiv.org/abs/2410.17827" target="_blank" rel="noopener">RE-tune: Incremental Fine Tuning of Biomedical Vision-Language Models for Multi-label Chest X-ray Classification</a></h3>
+              <p class="paper-authors"><strong>Mistretta M.</strong>, Bagdanov A. D.</p>
+              <p class="paper-abstract">Continual multi-label chest X-ray classification with frozen biomedical VLMs and lightweight adaptors trained from engineered text prompts.</p>
+              <p class="paper-links">
+                <a href="https://arxiv.org/abs/2410.17827" target="_blank" rel="noopener">arXiv</a>
+                <button data-bibtex="RE-tune">BibTeX</button>
+              </p>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- Experience -->
+    <section class="section" id="experience">
+      <div class="container">
+        <h2 class="section-title reveal">Experience.</h2>
+
+        <div class="columns">
+          <div class="reveal">
+            <h3 class="subsection-title">Work</h3>
+            <ol class="timeline">
+              <li>
+                <p class="timeline-date">Jul 2026 — Present · Turin, Italy</p>
+                <h4>Applied Scientist II, Amazon Alexa AI</h4>
+                <p>Working on cutting-edge large language models to make <a href="https://www.amazon.com/alexa" target="_blank" rel="noopener">Alexa</a> smarter for millions of users worldwide.</p>
               </li>
-
-              <li class="blog-post-item">
-                <a href="#publications">
-                  <figure class="blog-banner-box">
-                    <img src="./assets/paper_teasers/GeoBiaset.png" alt="GeoBiaset teaser figure" loading="lazy">
-                  </figure>
-                  <div class="blog-content">
-                    <div class="blog-meta">
-                      <p class="blog-category">NeurIPS 2026</p>
-                      <span>E&amp;D Track</span>
-                    </div>
-                    <h4 class="h4 blog-item-title">GeoBiaset: A Counterfactual Benchmark for Demographic Bias in World-Level Geolocalization</h4>
-                    <p class="blog-text">Niccoli N., Dani S., <b>Mistretta M.</b>, Bagdanov A. D., Bertini M., Seidenari L.</p>
-                  </div>
-                </a>
+              <li>
+                <p class="timeline-date">Jul 2025 — Dec 2025 · London, UK</p>
+                <h4>Applied Scientist Intern, Amazon Rufus</h4>
+                <p>Fine-tuned, evaluated and deployed multimodal LLMs for <a href="https://www.aboutamazon.com/news/retail/amazon-rufus" target="_blank" rel="noopener">Amazon Rufus</a>, impacting millions of customers.</p>
               </li>
+            </ol>
+          </div>
 
-              <li class="blog-post-item">
-                <a href="https://arxiv.org/abs/2603.19862" target="_blank" rel="noopener">
-                  <figure class="blog-banner-box">
-                    <img src="./assets/paper_teasers/IsoCLIP.png" alt="IsoCLIP teaser figure" loading="lazy">
-                  </figure>
-                  <div class="blog-content">
-                    <div class="blog-meta">
-                      <p class="blog-category">CVPR 2026</p>
-                      <span>Main conference</span>
-                    </div>
-                    <h4 class="h4 blog-item-title">IsoCLIP: Decomposing CLIP Projectors for Efficient Intra-modal Alignment</h4>
-                    <p class="blog-text">Magistri S., Goswami D., <b>Mistretta M.</b>, Twardowski B., van de Weijer J., Bagdanov A. D.</p>
-                  </div>
-                </a>
+          <div class="reveal">
+            <h3 class="subsection-title">Education</h3>
+            <ol class="timeline">
+              <li>
+                <p class="timeline-date">Nov 2023 — Present</p>
+                <h4>PhD in Artificial Intelligence, University of Florence</h4>
+                <p>Multimodal vision-language models, incremental and prompt learning. Supervisors: A. D. Bagdanov, M. Bertini.</p>
               </li>
-
-              <li class="blog-post-item">
-                <a href="https://openreview.net/forum?id=PyfV9tFmdR" target="_blank" rel="noopener">
-                  <figure class="blog-banner-box">
-                    <img src="./assets/paper_teasers/SpectralGCD.png" alt="SpectralGCD teaser figure" loading="lazy">
-                  </figure>
-                  <div class="blog-content">
-                    <div class="blog-meta">
-                      <p class="blog-category">ICLR 2026</p>
-                      <span>Main conference</span>
-                    </div>
-                    <h4 class="h4 blog-item-title">SpectralGCD: Spectral Concept Selection and Cross-modal Representation Learning for Generalized Category Discovery</h4>
-                    <p class="blog-text">Caselli L., <b>Mistretta M.</b>, Magistri S., Bagdanov A. D.</p>
-                  </div>
-                </a>
+              <li>
+                <p class="timeline-date">Sep 2021 — Jul 2023</p>
+                <h4>MSc in Artificial Intelligence, University of Florence</h4>
+                <p>Thesis: RE-Tune, incremental fine-tuning of biomedical VLMs. 110/110 cum laude.</p>
               </li>
-
-              <li class="blog-post-item">
-                <a href="https://openreview.net/forum?id=VVVfuIcmKR" target="_blank" rel="noopener">
-                  <figure class="blog-banner-box">
-                    <img src="./assets/paper_teasers/OTI_alt.png" alt="Cross the Gap teaser figure" loading="lazy">
-                  </figure>
-                  <div class="blog-content">
-                    <div class="blog-meta">
-                      <p class="blog-category">ICLR 2025</p>
-                      <span>Main conference</span>
-                    </div>
-                    <h4 class="h4 blog-item-title">Cross the Gap: Exposing the Intra-modal Misalignment in CLIP via Modality Inversion</h4>
-                    <p class="blog-text"><b>Mistretta M.*</b>, Baldrati A.*, Agnolucci L.*, Bertini M., Bagdanov A. D.</p>
-                  </div>
-                </a>
+              <li>
+                <p class="timeline-date">Sep 2018 — Sep 2021</p>
+                <h4>BSc in Computer Engineering, University of Florence</h4>
+                <p>Thesis: AI-driven generation of Scarlatti sonatas. 105/110.</p>
               </li>
+            </ol>
+          </div>
+        </div>
 
-              <li class="blog-post-item">
-                <a href="https://arxiv.org/abs/2407.03056" target="_blank" rel="noopener">
-                  <figure class="blog-banner-box">
-                    <img src="./assets/paper_teasers/KDPL.png" alt="KDPL teaser figure" loading="lazy">
-                  </figure>
-                  <div class="blog-content">
-                    <div class="blog-meta">
-                      <p class="blog-category">ECCV 2024</p>
-                      <span>Main conference</span>
-                    </div>
-                    <h4 class="h4 blog-item-title">KDPL: Improving Zero-shot Generalization of Learned Prompts via Unsupervised Knowledge Distillation</h4>
-                    <p class="blog-text"><b>Mistretta M.*</b>, Baldrati A.*, Bertini M., Bagdanov A. D.</p>
-                  </div>
-                </a>
+        <div class="columns columns-spaced">
+          <div class="reveal">
+            <h3 class="subsection-title">Teaching &amp; mentoring</h3>
+            <ol class="timeline">
+              <li>
+                <p class="timeline-date">Jan 2024 — Jan 2026</p>
+                <h4>Teaching Assistant, University of Florence</h4>
+                <p>Interactive lessons on C/C++ and Python for over 200 bachelor students.</p>
               </li>
+              <li>
+                <p class="timeline-date">Apr 2024 — Sep 2024</p>
+                <h4>Thesis Co-Supervisor, University of Florence</h4>
+                <p>Few-shot CLIP fine-tuning that preserves zero-shot ability by distilling learned prompts into LoRA adapters.</p>
+              </li>
+              <li>
+                <p class="timeline-date">Jan 2020 — Nov 2020</p>
+                <h4>Student Ambassador, University of Florence</h4>
+                <p>Mentoring students on exam projects, internships and career development.</p>
+              </li>
+            </ol>
+          </div>
 
+          <div class="reveal">
+            <h3 class="subsection-title">Reviewing</h3>
+            <ol class="timeline">
+              <li>
+                <h4>Conferences</h4>
+                <p>NeurIPS 2024 · ICLR 2025 · NeurIPS 2025 · CVPR 2026</p>
+              </li>
+              <li>
+                <h4>Journals</h4>
+                <p>IEEE Transactions on Multimedia · IEEE Transactions on Circuits and Systems for Video Technology</p>
+              </li>
+            </ol>
+
+            <h3 class="subsection-title">Skills</h3>
+            <ul class="chips">
+              <li>Python</li><li>PyTorch</li><li>TensorFlow</li><li>NumPy</li><li>OpenCV</li><li>C++</li>
+              <li>Java</li><li>MATLAB</li><li>R</li><li>Git</li><li>Docker</li><li>Bash</li>
             </ul>
-            <button class="scroll-button right" aria-label="Scroll right">&#8250;</button>
-          </div>
-        </section>
-
-        <!--- #WORK EXPERIENCE -->
-        <section class="timeline">
-          <div class="title-wrapper">
-            <div class="icon-box">
-              <ion-icon name="briefcase-outline"></ion-icon>
-            </div>
-            <h3 class="h3">Work Experience</h3>
-          </div>
-
-          <ol class="timeline-list">
-            <li class="timeline-item">
-              <h4 class="h4 timeline-item-title">Applied Scientist II – Amazon Alexa AI</h4>
-              <span>Jul 2026 — Present · Turin, Italy</span>
-              <p class="timeline-text">
-                Working on cutting-edge <b>Large Language Models</b> to make <a href="https://www.amazon.com/alexa" target="_blank" rel="noopener" class="inline-block">Alexa</a> smarter for millions of users worldwide.
-              </p>
-            </li>
-            <li class="timeline-item">
-              <h4 class="h4 timeline-item-title">Applied Scientist Intern – Amazon Rufus</h4>
-              <span>Jul 2025 — Dec 2025 · London, UK</span>
-              <p class="timeline-text">
-                Worked on <b>Generative AI</b> and <b>Multimodal Large Language Models (MLLMs)</b> for <a href="https://www.aboutamazon.com/news/retail/amazon-rufus" target="_blank" rel="noopener" class="inline-block">Amazon Rufus</a>. <b>Fine-tuned, evaluated, and deployed multimodal models</b> impacting millions of customers.
-              </p>
-            </li>
-          </ol>
-        </section>
-
-        <!--- #EDUCATION -->
-        <section class="timeline">
-          <div class="title-wrapper">
-            <div class="icon-box">
-              <ion-icon name="school-outline"></ion-icon>
-            </div>
-            <h3 class="h3">Education</h3>
-          </div>
-
-          <ol class="timeline-list">
-            <li class="timeline-item">
-              <h4 class="h4 timeline-item-title">PhD in Artificial Intelligence</h4>
-              <span>Nov 2023 — Present · University of Florence</span>
-              <p class="timeline-text">
-                Multimodal Vision-Language Models, Incremental &amp; Prompt Learning. Supervisors: A. D. Bagdanov, M. Bertini.
-              </p>
-            </li>
-            <li class="timeline-item">
-              <h4 class="h4 timeline-item-title">MSc in Artificial Intelligence</h4>
-              <span>Sep 2021 — Jul 2023 · University of Florence</span>
-              <p class="timeline-text">
-                Thesis: "RE-Tune – Incremental Fine-Tuning of Biomedical Vision-Language Models" · Grade: 110/110 cum laude
-              </p>
-            </li>
-            <li class="timeline-item">
-              <h4 class="h4 timeline-item-title">BSc in Computer Engineering</h4>
-              <span>Sep 2018 — Sep 2021 · University of Florence</span>
-              <p class="timeline-text">
-                Thesis: "Scarlatti-Gen – AI-Driven Sonata Generation Using Weighted Graphs and CNNs" · Grade: 105/110
-              </p>
-            </li>
-          </ol>
-        </section>
-
-        <!--- #TEACHING -->
-        <section class="timeline">
-          <div class="title-wrapper">
-            <div class="icon-box">
-              <ion-icon name="book-outline"></ion-icon>
-            </div>
-            <h3 class="h3">Teaching and Mentoring</h3>
-          </div>
-
-          <ol class="timeline-list">
-            <li class="timeline-item">
-              <h4 class="h4 timeline-item-title">Teaching Assistant, University of Florence</h4>
-              <span>Jan 2024 — Jan 2026</span>
-              <p class="timeline-text">
-                Delivering interactive lessons on C/C++ and Python to over 200 bachelor students.
-              </p>
-            </li>
-            <li class="timeline-item">
-              <h4 class="h4 timeline-item-title">Thesis Co-Supervisor, University of Florence</h4>
-              <span>Apr 2024 — Sep 2024</span>
-              <p class="timeline-text">
-                "Mitigating Catastrophic Zero-shot Forgetting in CLIP via Distillation of Low-Rank Adapters from Learned Prompts": a few-shot fine-tuning method for CLIP that preserves zero-shot capabilities by distilling learned prompts into LoRA adapters.
-              </p>
-            </li>
-            <li class="timeline-item">
-              <h4 class="h4 timeline-item-title">Student Ambassador, University of Florence</h4>
-              <span>Jan 2020 — Nov 2020</span>
-              <p class="timeline-text">
-                Mentoring students on exam projects, internships, and career development.
-              </p>
-            </li>
-          </ol>
-        </section>
-
-        <!--- #REVIEWING -->
-        <section class="timeline">
-          <div class="title-wrapper">
-            <div class="icon-box">
-              <ion-icon name="checkmark-done-outline"></ion-icon>
-            </div>
-            <h3 class="h3">Reviewing</h3>
-          </div>
-
-          <ol class="timeline-list">
-            <li class="timeline-item">
-              <h4 class="h4 timeline-item-title">Conferences</h4>
-              <p class="timeline-text">NeurIPS 2024, ICLR 2025, NeurIPS 2025, CVPR 2026</p>
-            </li>
-            <li class="timeline-item">
-              <h4 class="h4 timeline-item-title">Journals</h4>
-              <p class="timeline-text">IEEE Transactions on Multimedia · IEEE Transactions on Circuits and Systems for Video Technology</p>
-            </li>
-          </ol>
-        </section>
-
-        <!--- #SKILLS -->
-        <div class="title-wrapper">
-          <div class="icon-box">
-            <ion-icon name="code-slash-outline"></ion-icon>
-          </div>
-          <h3 class="h3">Skills</h3>
-        </div>
-
-        <ul class="tag-list">
-          <li>Python</li><li>PyTorch</li><li>TensorFlow</li><li>NumPy</li><li>OpenCV</li>
-          <li>C++</li><li>Java</li><li>MATLAB</li><li>R</li><li>Git</li><li>Docker</li><li>Bash</li>
-        </ul>
-
-        <!--- #BEYOND RESEARCH -->
-        <div class="title-wrapper">
-          <div class="icon-box">
-            <ion-icon name="musical-notes-outline"></ion-icon>
-          </div>
-          <h3 class="h3">Beyond Research</h3>
-        </div>
-
-        <section class="about-text">
-          <p>
-            Music has always been a big part of my life: I played the transverse flute for 10 years in local bands and orchestras, sang with the <b>Coro Giovanile Effetti Sonori</b> (national competition winner), and I'm the guitarist and songwriter of <b>I Green Clouds</b> (provincial competition winner). I also enjoy strategic and cooperative games.
-          </p>
-        </section>
-
-      </article>
-
-
-      <!--- #PUBLICATIONS -->
-      <article class="publications" data-page="publications">
-        <header>
-          <h2 class="h2 article-title">Publications</h2>
-        </header>
-
-        <section class="publications-content">
-          <p class="publications-intro">
-            My research focuses on Multimodal Vision-Language Models (VLMs) like CLIP and their applications to representation learning, prompt learning, continual learning and medical imaging. Below are my papers at top-tier AI venues; the full list is on <a href="https://scholar.google.com/citations?user=KMIb4eAAAAAJ" target="_blank" rel="noopener" class="inline-block">Google Scholar</a>.
-            <br><small>* denotes equal contribution.</small>
-          </p>
-
-          <div class="pub-filters" role="group" aria-label="Filter publications">
-            <button class="pub-filter active" data-filter="all">All</button>
-            <button class="pub-filter" data-filter="first">First author</button>
-            <button class="pub-filter" data-filter="2026">2026</button>
-            <button class="pub-filter" data-filter="2025">2025</button>
-            <button class="pub-filter" data-filter="2024">2024</button>
-            <button class="pub-filter" data-filter="2023">2023</button>
-          </div>
-
-          <div class="publications-list">
-
-            <!-- NeurIPS 2026 (WASP) -->
-            <div class="publication-item" data-year="2026">
-              <a href="https://miccunifi.github.io/WASP" target="_blank" rel="noopener" class="publication-banner">
-                <img src="./assets/paper_teasers/WASP.png" alt="WASP teaser figure" loading="lazy">
-              </a>
-              <div class="publication-content">
-                <div class="publication-header">
-                  <span class="publication-venue">NeurIPS 2026</span>
-                  <span class="publication-type">Main track</span>
-                </div>
-                <h3 class="publication-title"><a href="https://miccunifi.github.io/WASP" target="_blank" rel="noopener">WASP: Weakly Aligned Spatiotemporal Pairs for Fetal Brain MRI–Ultrasound Learning</a></h3>
-                <p class="publication-authors">Correnti F., Magrini G., <strong>Marco Mistretta</strong>, Biondi N., Pala P., Ramalli A., Fiori S., Andrew D. Bagdanov, Lenge M.</p>
-                <p class="publication-abstract">
-                  Paired fetal MRI–ultrasound data are scarce and not publicly available. WASP builds weakly aligned cross-modal pairs from unpaired fetal cohorts via optimal transport on clinical metadata (anatomical plane and gestational age), enabling simple and lightweight MRI–ultrasound alignment without perfectly paired data.
-                </p>
-                <div class="publication-links">
-                  <a href="https://arxiv.org/abs/2610.04601" class="publication-link" target="_blank" rel="noopener"><ion-icon name="document-text-outline"></ion-icon>arXiv</a>
-                  <a href="https://miccunifi.github.io/WASP" class="publication-link" target="_blank" rel="noopener"><ion-icon name="globe-outline"></ion-icon>Project</a>
-                  <a href="https://github.com/miccunifi/WASP" class="publication-link" target="_blank" rel="noopener"><ion-icon name="logo-github"></ion-icon>Code</a>
-                  <button class="publication-link bibtex-btn" data-bibtex="WASP"><ion-icon name="code-outline"></ion-icon>BibTeX</button>
-                </div>
-              </div>
-            </div>
-
-            <!-- NeurIPS 2026 E&D (GeoBiaset) -->
-            <div class="publication-item" data-year="2026">
-              <div class="publication-banner">
-                <img src="./assets/paper_teasers/GeoBiaset.png" alt="GeoBiaset teaser figure" loading="lazy">
-              </div>
-              <div class="publication-content">
-                <div class="publication-header">
-                  <span class="publication-venue">NeurIPS 2026</span>
-                  <span class="publication-type">Evaluations &amp; Datasets track</span>
-                </div>
-                <h3 class="publication-title">GeoBiaset: A Counterfactual Benchmark for Demographic Bias in World-Level Geolocalization</h3>
-                <p class="publication-authors">Niccoli N., Dani S., <strong>Marco Mistretta</strong>, Andrew D. Bagdanov, Marco Bertini, Lorenzo Seidenari</p>
-                <p class="publication-abstract">
-                  A counterfactual benchmark that measures demographic bias in world-level image geolocalization models.
-                </p>
-                <div class="publication-links">
-                  <span class="publication-link publication-link--muted"><ion-icon name="time-outline"></ion-icon>Paper &amp; dataset coming soon</span>
-                </div>
-              </div>
-            </div>
-
-            <!-- CVPR 2026 (IsoCLIP) -->
-            <div class="publication-item" data-year="2026">
-              <a href="https://arxiv.org/abs/2603.19862" target="_blank" rel="noopener" class="publication-banner">
-                <img src="./assets/paper_teasers/IsoCLIP.png" alt="IsoCLIP teaser figure" loading="lazy">
-              </a>
-              <div class="publication-content">
-                <div class="publication-header">
-                  <span class="publication-venue">CVPR 2026</span>
-                  <span class="publication-type">Main conference</span>
-                </div>
-                <h3 class="publication-title"><a href="https://arxiv.org/abs/2603.19862" target="_blank" rel="noopener">IsoCLIP: Decomposing CLIP Projectors for Efficient Intra-modal Alignment</a></h3>
-                <p class="publication-authors">Magistri S., Goswami D., <strong>Marco Mistretta</strong>, Twardowski B., van de Weijer J., Andrew D. Bagdanov</p>
-                <p class="publication-abstract">
-                  We analyze the role of CLIP projectors in causing intra-modal misalignment and show that the contrastive training objective induces distinct inter-modal and intra-modal operators. Removing the anisotropic directions yields an approximately isotropic subspace where the modalities are well aligned, improving intra-modal tasks such as image retrieval.
-                </p>
-                <div class="publication-links">
-                  <a href="https://arxiv.org/abs/2603.19862" class="publication-link" target="_blank" rel="noopener"><ion-icon name="document-text-outline"></ion-icon>arXiv</a>
-                  <a href="https://github.com/simomagi/IsoCLIP" class="publication-link" target="_blank" rel="noopener"><ion-icon name="logo-github"></ion-icon>Code</a>
-                  <button class="publication-link bibtex-btn" data-bibtex="IsoCLIP"><ion-icon name="code-outline"></ion-icon>BibTeX</button>
-                </div>
-              </div>
-            </div>
-
-            <!-- ICLR 2026 (SpectralGCD) -->
-            <div class="publication-item" data-year="2026">
-              <a href="https://openreview.net/forum?id=PyfV9tFmdR" target="_blank" rel="noopener" class="publication-banner">
-                <img src="./assets/paper_teasers/SpectralGCD.png" alt="SpectralGCD teaser figure" loading="lazy">
-              </a>
-              <div class="publication-content">
-                <div class="publication-header">
-                  <span class="publication-venue">ICLR 2026</span>
-                  <span class="publication-type">Main conference</span>
-                </div>
-                <h3 class="publication-title"><a href="https://openreview.net/forum?id=PyfV9tFmdR" target="_blank" rel="noopener">SpectralGCD: Spectral Concept Selection and Cross-modal Representation Learning for Generalized Category Discovery</a></h3>
-                <p class="publication-authors">Caselli L., <strong>Marco Mistretta</strong>, Magistri S., Andrew D. Bagdanov</p>
-                <p class="publication-abstract">
-                  We propose SpectralGCD, a multimodal approach for Generalized Category Discovery that represents images as mixtures over semantic concepts using CLIP cross-modal similarities with spectral concept selection.
-                </p>
-                <div class="publication-links">
-                  <a href="https://openreview.net/forum?id=PyfV9tFmdR" class="publication-link" target="_blank" rel="noopener"><ion-icon name="document-text-outline"></ion-icon>Paper</a>
-                  <a href="https://arxiv.org/abs/2602.17395" class="publication-link" target="_blank" rel="noopener"><ion-icon name="link-outline"></ion-icon>arXiv</a>
-                  <a href="https://github.com/miccunifi/SpectralGCD" class="publication-link" target="_blank" rel="noopener"><ion-icon name="logo-github"></ion-icon>Code</a>
-                  <button class="publication-link bibtex-btn" data-bibtex="SpectralGCD"><ion-icon name="code-outline"></ion-icon>BibTeX</button>
-                </div>
-              </div>
-            </div>
-
-            <!-- ICLR 2025 (Cross the Gap) -->
-            <div class="publication-item" data-year="2025" data-first>
-              <a href="https://openreview.net/forum?id=VVVfuIcmKR" target="_blank" rel="noopener" class="publication-banner">
-                <img src="./assets/paper_teasers/OTI_alt.png" alt="Cross the Gap teaser figure" loading="lazy">
-              </a>
-              <div class="publication-content">
-                <div class="publication-header">
-                  <span class="publication-venue">ICLR 2025</span>
-                  <span class="publication-type">Main conference</span>
-                </div>
-                <h3 class="publication-title"><a href="https://openreview.net/forum?id=VVVfuIcmKR" target="_blank" rel="noopener">Cross the Gap: Exposing the Intra-modal Misalignment in CLIP via Modality Inversion</a></h3>
-                <p class="publication-authors"><strong>Marco Mistretta*</strong>, Alberto Baldrati*, Lorenzo Agnolucci*, Marco Bertini, Andrew D. Bagdanov</p>
-                <p class="publication-abstract">
-                  We demonstrate that relying on intra-modal similarities computed with off-the-shelf VLMs is suboptimal due to intra-modal misalignment. We show that approaching intra-modal tasks (like image-to-image or text-to-text retrieval) inter-modally via modality inversion significantly improves performance.
-                </p>
-                <div class="publication-links">
-                  <a href="https://openreview.net/forum?id=VVVfuIcmKR" class="publication-link" target="_blank" rel="noopener"><ion-icon name="document-text-outline"></ion-icon>Paper</a>
-                  <a href="https://arxiv.org/abs/2502.04263" class="publication-link" target="_blank" rel="noopener"><ion-icon name="link-outline"></ion-icon>arXiv</a>
-                  <a href="https://github.com/miccunifi/Cross-the-Gap" class="publication-link" target="_blank" rel="noopener"><ion-icon name="logo-github"></ion-icon>Code</a>
-                  <button class="publication-link bibtex-btn" data-bibtex="OTI"><ion-icon name="code-outline"></ion-icon>BibTeX</button>
-                  <a href="./assets/paper_slides/OTI_slides.pdf" class="publication-link" target="_blank"><ion-icon name="easel-outline"></ion-icon>Slides</a>
-                  <a href="./assets/paper_poster/OTI_poster.pdf" class="publication-link" target="_blank"><ion-icon name="images-outline"></ion-icon>Poster</a>
-                </div>
-              </div>
-            </div>
-
-            <!-- ECCV 2024 (KDPL) -->
-            <div class="publication-item" data-year="2024" data-first>
-              <a href="https://arxiv.org/abs/2407.03056" target="_blank" rel="noopener" class="publication-banner">
-                <img src="./assets/paper_teasers/KDPL.png" alt="KDPL teaser figure" loading="lazy">
-              </a>
-              <div class="publication-content">
-                <div class="publication-header">
-                  <span class="publication-venue">ECCV 2024</span>
-                  <span class="publication-type">Main conference</span>
-                </div>
-                <h3 class="publication-title"><a href="https://arxiv.org/abs/2407.03056" target="_blank" rel="noopener">KDPL: Improving Zero-shot Generalization of Learned Prompts via Unsupervised Knowledge Distillation</a></h3>
-                <p class="publication-authors"><strong>Marco Mistretta*</strong>, Alberto Baldrati*, Marco Bertini, Andrew D. Bagdanov</p>
-                <p class="publication-abstract">
-                  We propose Knowledge Distillation Prompt Learning (KDPL), an unsupervised approach that enables prompt learning without labeled examples or even knowing training class names. KDPL effectively improves generalization across domain, cross-dataset, and base-to-novel class scenarios through unsupervised knowledge distillation from powerful models.
-                </p>
-                <div class="publication-links">
-                  <a href="https://arxiv.org/abs/2407.03056" class="publication-link" target="_blank" rel="noopener"><ion-icon name="document-text-outline"></ion-icon>Paper</a>
-                  <a href="https://github.com/miccunifi/KDPL" class="publication-link" target="_blank" rel="noopener"><ion-icon name="logo-github"></ion-icon>Code</a>
-                  <button class="publication-link bibtex-btn" data-bibtex="KDPL"><ion-icon name="code-outline"></ion-icon>BibTeX</button>
-                  <a href="./assets/paper_slides/KDPL_slides.pdf" class="publication-link" target="_blank"><ion-icon name="easel-outline"></ion-icon>Slides</a>
-                  <a href="./assets/paper_poster/KDPL_poster.pdf" class="publication-link" target="_blank"><ion-icon name="images-outline"></ion-icon>Poster</a>
-                </div>
-              </div>
-            </div>
-
-            <!-- NeurIPS 2023 Workshop (RE-tune) -->
-            <div class="publication-item" data-year="2023" data-first>
-              <a href="https://arxiv.org/abs/2410.17827" target="_blank" rel="noopener" class="publication-banner">
-                <img src="./assets/paper_teasers/RE-tune.png" alt="RE-tune teaser figure" loading="lazy">
-              </a>
-              <div class="publication-content">
-                <div class="publication-header">
-                  <span class="publication-venue">NeurIPS 2023 Workshop</span>
-                  <span class="publication-type">Medical Imaging meets NeurIPS</span>
-                </div>
-                <h3 class="publication-title"><a href="https://arxiv.org/abs/2410.17827" target="_blank" rel="noopener">RE-tune: Incremental Fine Tuning of Biomedical Vision-Language Models for Multi-label Chest X-ray Classification</a></h3>
-                <p class="publication-authors"><strong>Marco Mistretta</strong>, Andrew D. Bagdanov</p>
-                <p class="publication-abstract">
-                  We introduce RE-tune for incremental learning in multi-label chest X-ray classification, preventing catastrophic forgetting by freezing VLM backbones and training simple adaptors with engineered positive and negative text prompts. We demonstrate that biomedical VLMs are natural continual learners, achieving high computational efficiency while prioritizing patient privacy.
-                </p>
-                <div class="publication-links">
-                  <a href="https://arxiv.org/abs/2410.17827" class="publication-link" target="_blank" rel="noopener"><ion-icon name="document-text-outline"></ion-icon>arXiv</a>
-                  <button class="publication-link bibtex-btn" data-bibtex="RE-tune"><ion-icon name="code-outline"></ion-icon>BibTeX</button>
-                </div>
-              </div>
-            </div>
-
-          </div>
-        </section>
-      </article>
-
-
-      <!--- #CV -->
-      <article class="cv" data-page="cv">
-        <header>
-          <h2 class="h2 article-title">Curriculum Vitae</h2>
-        </header>
-
-        <div class="cv-actions">
-          <p class="cv-updated">Last updated: October 2026</p>
-          <div class="cv-buttons">
-            <a href="./assets/cv/Marco_Mistretta_CV_October_2026.pdf" class="publication-link" target="_blank">
-              <ion-icon name="open-outline"></ion-icon>Open PDF
-            </a>
-            <a href="./assets/cv/Marco_Mistretta_CV_October_2026.pdf" class="publication-link" download="Marco_Mistretta_CV.pdf">
-              <ion-icon name="download-outline"></ion-icon>Download PDF
-            </a>
           </div>
         </div>
+      </div>
+    </section>
 
-        <div class="cv-pages">
-          <img src="./assets/cv/Marco_Mistretta_CV_October_2026-1.png" alt="Curriculum vitae, page 1" loading="lazy">
-          <img src="./assets/cv/Marco_Mistretta_CV_October_2026-2.png" alt="Curriculum vitae, page 2" loading="lazy">
+    <!-- CV -->
+    <section class="section section-alt" id="cv">
+      <div class="container">
+        <div class="cv-card reveal">
+          <div class="cv-copy">
+            <h2 class="section-title">Curriculum vitae.</h2>
+            <p class="section-intro">Two pages with everything in one place. Updated October 2026.</p>
+            <div class="hero-ctas cv-ctas">
+              <a href="./assets/cv/Marco_Mistretta_CV_October_2026.pdf" class="btn btn-primary" download="Marco_Mistretta_CV.pdf">
+                <svg class="icon" aria-hidden="true"><use href="#i-download"/></svg> Download PDF
+              </a>
+              <a href="./assets/cv/Marco_Mistretta_CV_October_2026.pdf" class="btn btn-secondary" target="_blank">Open in browser</a>
+            </div>
+          </div>
+          <a class="cv-pages" href="./assets/cv/Marco_Mistretta_CV_October_2026.pdf" target="_blank" aria-label="Open the CV PDF">
+            <img src="./assets/cv/Marco_Mistretta_CV_October_2026-1.png" alt="CV page 1" loading="lazy">
+            <img src="./assets/cv/Marco_Mistretta_CV_October_2026-2.png" alt="CV page 2" loading="lazy">
+          </a>
         </div>
-      </article>
+      </div>
+    </section>
 
+    <!-- Beyond research -->
+    <section class="section" id="beyond">
+      <div class="container narrow">
+        <h2 class="section-title reveal">Beyond research.</h2>
+        <p class="section-intro reveal">
+          Music has always been a big part of my life. I played the transverse flute for ten years in local bands and orchestras, sang with the <strong>Coro Giovanile Effetti Sonori</strong> (national competition winner), and I'm the guitarist and songwriter of <strong>I Green Clouds</strong> (provincial competition winner). I also enjoy strategic and cooperative games.
+        </p>
+      </div>
+    </section>
 
-      <!--- #CONTACT -->
-      <article class="contact" data-page="contact">
-
-        <header>
-          <h2 class="h2 article-title">Contact</h2>
-        </header>
-
-        <p class="location-text">
-          The best way to reach me is by email. Click an address to open your mail app, or use the copy button.
+    <!-- Contact -->
+    <section class="section section-alt" id="contact">
+      <div class="container">
+        <h2 class="section-title reveal">Get in touch.</h2>
+        <p class="section-intro reveal">
+          <svg class="icon inline-icon" aria-hidden="true"><use href="#i-pin"/></svg> Based in Turin, Italy. Research affiliation: MICC, University of Florence. Email is the best way to reach me.
         </p>
 
-        <ul class="contact-cards">
+        <ul class="contact-grid reveal">
           <li class="contact-card">
-            <div class="icon-box"><ion-icon name="mail-outline"></ion-icon></div>
-            <div class="contact-card-body">
-              <p class="contact-title">Institutional email</p>
-              <a href="mailto:marco.mistretta@unifi.it" class="contact-link">marco.mistretta@unifi.it</a>
+            <svg class="icon contact-icon" aria-hidden="true"><use href="#i-mail"/></svg>
+            <div class="contact-text">
+              <p class="contact-label">Institutional email</p>
+              <a href="mailto:marco.mistretta@unifi.it">marco.mistretta@unifi.it</a>
             </div>
-            <button class="copy-btn" data-copy="marco.mistretta@unifi.it" aria-label="Copy institutional email" title="Copy"><ion-icon name="copy-outline"></ion-icon></button>
+            <button class="icon-btn" data-copy="marco.mistretta@unifi.it" aria-label="Copy institutional email" title="Copy"><svg class="icon"><use href="#i-copy"/></svg></button>
           </li>
           <li class="contact-card">
-            <div class="icon-box"><ion-icon name="mail-outline"></ion-icon></div>
-            <div class="contact-card-body">
-              <p class="contact-title">Personal email</p>
-              <a href="mailto:marcomistretta99@gmail.com" class="contact-link">marcomistretta99@gmail.com</a>
+            <svg class="icon contact-icon" aria-hidden="true"><use href="#i-mail"/></svg>
+            <div class="contact-text">
+              <p class="contact-label">Personal email</p>
+              <a href="mailto:marcomistretta99@gmail.com">marcomistretta99@gmail.com</a>
             </div>
-            <button class="copy-btn" data-copy="marcomistretta99@gmail.com" aria-label="Copy personal email" title="Copy"><ion-icon name="copy-outline"></ion-icon></button>
+            <button class="icon-btn" data-copy="marcomistretta99@gmail.com" aria-label="Copy personal email" title="Copy"><svg class="icon"><use href="#i-copy"/></svg></button>
           </li>
           <li class="contact-card">
-            <div class="icon-box"><ion-icon name="logo-linkedin"></ion-icon></div>
-            <div class="contact-card-body">
-              <p class="contact-title">LinkedIn</p>
-              <a href="https://www.linkedin.com/in/marco-mistretta-0b02a021a" class="contact-link" target="_blank" rel="noopener">marco-mistretta</a>
-            </div>
-          </li>
-          <li class="contact-card">
-            <div class="icon-box"><ion-icon name="logo-github"></ion-icon></div>
-            <div class="contact-card-body">
-              <p class="contact-title">GitHub</p>
-              <a href="https://github.com/marcomistretta" class="contact-link" target="_blank" rel="noopener">marcomistretta</a>
+            <svg class="icon contact-icon" aria-hidden="true"><use href="#i-linkedin"/></svg>
+            <div class="contact-text">
+              <p class="contact-label">LinkedIn</p>
+              <a href="https://www.linkedin.com/in/marco-mistretta-0b02a021a" target="_blank" rel="noopener">marco-mistretta</a>
             </div>
           </li>
           <li class="contact-card">
-            <div class="icon-box"><ion-icon name="school-outline"></ion-icon></div>
-            <div class="contact-card-body">
-              <p class="contact-title">Google Scholar</p>
-              <a href="https://scholar.google.com/citations?user=KMIb4eAAAAAJ" class="contact-link" target="_blank" rel="noopener">Marco Mistretta</a>
+            <svg class="icon contact-icon" aria-hidden="true"><use href="#i-googlescholar"/></svg>
+            <div class="contact-text">
+              <p class="contact-label">Google Scholar</p>
+              <a href="https://scholar.google.com/citations?user=KMIb4eAAAAAJ" target="_blank" rel="noopener">Marco Mistretta</a>
             </div>
           </li>
           <li class="contact-card">
-            <div class="icon-box"><ion-icon name="logo-twitter"></ion-icon></div>
-            <div class="contact-card-body">
-              <p class="contact-title">X (Twitter)</p>
-              <a href="https://x.com/mistretta_marco" class="contact-link" target="_blank" rel="noopener">@mistretta_marco</a>
+            <svg class="icon contact-icon" aria-hidden="true"><use href="#i-github"/></svg>
+            <div class="contact-text">
+              <p class="contact-label">GitHub</p>
+              <a href="https://github.com/marcomistretta" target="_blank" rel="noopener">marcomistretta</a>
             </div>
           </li>
           <li class="contact-card">
-            <div class="icon-box"><ion-icon name="logo-instagram"></ion-icon></div>
-            <div class="contact-card-body">
-              <p class="contact-title">Instagram</p>
-              <a href="https://www.instagram.com/marcomistre99/" class="contact-link" target="_blank" rel="noopener">@marcomistre99</a>
+            <svg class="icon contact-icon" aria-hidden="true"><use href="#i-x"/></svg>
+            <div class="contact-text">
+              <p class="contact-label">X (Twitter)</p>
+              <a href="https://x.com/mistretta_marco" target="_blank" rel="noopener">@mistretta_marco</a>
+            </div>
+          </li>
+          <li class="contact-card">
+            <svg class="icon contact-icon" aria-hidden="true"><use href="#i-instagram"/></svg>
+            <div class="contact-text">
+              <p class="contact-label">Instagram</p>
+              <a href="https://www.instagram.com/marcomistre99/" target="_blank" rel="noopener">@marcomistre99</a>
             </div>
           </li>
         </ul>
-
-        <div class="title-wrapper">
-          <div class="icon-box"><ion-icon name="location-outline"></ion-icon></div>
-          <h3 class="h3">Location</h3>
-        </div>
-
-        <p class="location-text">
-          Based in <b>Turin, Italy</b> (Amazon Alexa AI). Research affiliation: <b>MICC, University of Florence</b> (map below).
-        </p>
-
-        <section class="mapbox" data-mapbox>
-          <figure>
-            <iframe
-              title="MICC – Media Integration and Communication Center, University of Florence"
-              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2879.5947619533654!2d11.244644!3d43.8020212!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x132a568690f3c2f9%3A0xb064331e7914d106!2sMICC%20-%20Media%20Integration%20and%20Communication%20Center%20-%20UniFi!5e0!3m2!1sit!2sit!4v1737911219803!5m2!1sit!2sit"
-              width="400"
-              height="300"
-              allowfullscreen=""
-              loading="lazy"
-              referrerpolicy="no-referrer-when-downgrade">
-            </iframe>
-          </figure>
-        </section>
-
-      </article>
-
-      <footer class="site-footer">
-        <p>© 2026 Marco Mistretta · Last updated October 2026</p>
-      </footer>
-
-    </div>
+      </div>
+    </section>
 
   </main>
 
-  <!--- BibTeX Modal -->
-  <div id="bibtex-modal" class="bibtex-modal" role="dialog" aria-modal="true" aria-labelledby="bibtex-title">
-    <div class="bibtex-modal-content">
-      <div class="bibtex-modal-header">
-        <h3 id="bibtex-title">BibTeX Citation</h3>
-        <button class="bibtex-close" data-bibtex-close aria-label="Close">&times;</button>
-      </div>
-      <pre id="bibtex-text" class="bibtex-code"></pre>
-      <button class="bibtex-copy-btn" data-bibtex-copy>
-        <ion-icon name="copy-outline"></ion-icon>
-        Copy to Clipboard
-      </button>
+  <footer class="footer">
+    <div class="container footer-inner">
+      <p>© 2026 Marco Mistretta. Last updated October 2026.</p>
+      <nav aria-label="Footer">
+        <a href="#publications">Publications</a>
+        <a href="#cv">CV</a>
+        <a href="#contact">Contact</a>
+        <a href="https://github.com/marcomistretta/marcomistretta.github.io" target="_blank" rel="noopener">Source</a>
+      </nav>
     </div>
-  </div>
+  </footer>
 
-  <!--- toast -->
+  <!-- BibTeX dialog -->
+  <dialog class="bibtex-dialog" id="bibtex-dialog" aria-labelledby="bibtex-title">
+    <div class="bibtex-head">
+      <h3 id="bibtex-title">BibTeX</h3>
+      <button class="icon-btn" data-bibtex-close aria-label="Close"><svg class="icon"><use href="#i-close"/></svg></button>
+    </div>
+    <pre id="bibtex-text"></pre>
+    <button class="btn btn-primary" data-bibtex-copy>Copy to clipboard</button>
+  </dialog>
+
   <div class="toast" role="status" aria-live="polite" data-toast></div>
 
-  <!--- custom js -->
-  <script src="./assets/js/script.js?v=20261020c"></script>
-
-  <!--- ionicons -->
-  <script type="module" src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.esm.js"></script>
-  <script nomodule src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.js"></script>
-
+  <script src="./assets/js/main.js?v=2026102101"></script>
 </body>
-
 </html>
