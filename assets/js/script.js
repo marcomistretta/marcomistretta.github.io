@@ -197,7 +197,7 @@ document.addEventListener("DOMContentLoaded", function () {
 });
 
 function downloadCV() {
-  const downloadURL = "https://raw.githubusercontent.com/marcomistretta/marcomistretta/main/CV_Marco_Mistretta.pdf";
+  const downloadURL = "./assets/cv/CV_Marco_Mistretta.pdf";
   const link = document.createElement("a");
   link.href = downloadURL;
   link.download = "CV_Marco_Mistretta.pdf";

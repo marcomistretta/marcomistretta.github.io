@@ -2745,3 +2745,48 @@ textarea.form-input::-webkit-resizer { display: none; }
 }
 
 
+
+
+/*-----------------------------------*\
+  #PUBLICATIONS – card layout without nested links
+\*-----------------------------------*/
+
+a.publication-banner {
+  display: block;
+}
+
+.publication-banner {
+  background: #fff;
+  border-bottom: 1px solid var(--jet);
+}
+
+.publication-banner img {
+  object-fit: contain;
+  padding: 12px;
+}
+
+.publication-title a {
+  color: inherit;
+}
+
+.publication-title a:hover {
+  text-decoration: underline;
+}
+
+.publication-link--muted {
+  color: var(--light-gray-70);
+  cursor: default;
+}
+
+.publication-link--muted:hover {
+  background: var(--border-gradient-onyx-info);
+  transform: none;
+}
+
+.location-text {
+  color: var(--light-gray);
+  font-size: var(--fs-6);
+  font-weight: var(--fw-300);
+  line-height: 1.6;
+  margin-bottom: 16px;
+}
