@@ -934,3 +934,40 @@ body.menu-open { overflow: hidden; }
 
   .cv-card { padding: 24px; }
 }
+
+
+/* ---------- Affiliation logos (hero) ---------- */
+
+.logo-strip {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(32px, 6vw, 56px);
+  margin-top: clamp(36px, 5vw, 48px);
+  padding-top: clamp(28px, 4vw, 36px);
+  border-top: 1px solid var(--line-soft);
+}
+
+.logo-strip a { display: block; }
+
+.logo-strip img {
+  width: auto;
+  filter: grayscale(1);
+  opacity: 0.55;
+  transition: filter 0.3s var(--ease), opacity 0.3s var(--ease);
+}
+
+.logo-strip a:hover img,
+.logo-strip a:focus-visible img { filter: none; opacity: 1; }
+
+.logo-alexa { height: clamp(30px, 4vw, 38px); }
+.logo-unifi { height: clamp(40px, 5.5vw, 52px); }
+
+/* the UniFi logo is black: show it white on dark backgrounds */
+:root[data-theme="dark"] .logo-unifi,
+:root[data-theme="dark"] .logo-strip a:hover .logo-unifi { filter: invert(1); }
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .logo-unifi,
+  :root:not([data-theme="light"]) .logo-strip a:hover .logo-unifi { filter: invert(1); }
+}
